@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth overflow-x-hidden" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposta de Controle de Acesso Facial | Diretoria ADPESP – Vision Tecnologia</title>
+    <meta name="description" content="Projeto Executivo de Controle de Acesso Facial em Porta de Vidro com Atendimento Integrado para a Diretoria da ADPESP – Centro Histórico / SP – Vision Tecnologia">
+    <meta name="theme-color" content="#b9880e">
+    <meta name="robots" content="noindex, nofollow">
+
+    <!-- Open Graph / Link Preview Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Projeto de Controle de Acesso Facial | Diretoria ADPESP – Vision">
+    <meta property="og:description" content="Solução corporativa de acesso facial sem furação no vidro, nobreak oculto, saída sem contato (No Touch) e opção de monitor touch de vídeo na mesa da secretária.">
+    <meta property="og:image" content="https://res.cloudinary.com/dptcuckhf/image/upload/v1772152427/C%C3%B3pia_de_LOGO_VISION_2025_cpcpuh.png">
+    <meta property="og:locale" content="pt_BR">
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KTGEL92B0F"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-KTGEL92B0F');
+    </script>
+
+    <!-- Microsoft Clarity -->
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "vifq10es5o");
+    </script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Outfit"', 'sans-serif'],
+                        logo: ['"Outfit"', 'sans-serif'],
+                        tech: ['"Outfit"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            yellow: '#b9880e',
+                            goldLight: '#FFDE59',
+                            goldDark: '#8a6208',
+                            black: '#09090b',
+                        }
+                    },
+                    boxShadow: {
+                        'xs': '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
+                        'glass': '0 4px 24px 0 rgba(0,0,0,0.04)',
+                        'premium': '0 16px 50px -10px rgba(0,0,0,0.08)',
+                        'glow': '0 0 20px rgba(185,136,14,0.15)',
+                        'glow-md': '0 0 35px rgba(185,136,14,0.25)',
+                    },
+                    animation: {
+                        'slide-up': 'slideUp 0.9s cubic-bezier(0.16,1,0.3,1) forwards',
+                        'float': 'float 6s ease-in-out infinite',
+                        'fade-in': 'fadeIn 0.6s ease forwards',
+                    },
+                    keyframes: {
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(40px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        float: {
+                            '0%,100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-12px)' }
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f9fafb; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #b9880e; }
+
+        .text-gold-shine {
+            background: linear-gradient(to right, #b9880e 20%, #FFDE59 50%, #b9880e 80%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: shine 4s linear infinite;
+        }
+        @keyframes shine { to { background-position: 200% center; } }
+
+        .bg-grid {
+            background-image: linear-gradient(rgba(185,136,14,0.04) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(185,136,14,0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .bg-dots {
+            background-image: radial-gradient(#b9880e 1.2px, transparent 1.2px);
+            background-size: 22px 22px;
+            opacity: 0.035;
+        }
+
+        .lock-input {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #b9880e;
+            font-size: 1.25rem;
+            text-align: center;
+            outline: none;
+            transition: all 0.3s;
+            letter-spacing: 0.15em;
+            border-radius: 14px;
+            text-transform: uppercase;
+        }
+        .lock-input:focus {
+            border-color: #b9880e;
+            background: rgba(255,255,255,0.08);
+            box-shadow: 0 0 20px rgba(185,136,14,0.25);
+        }
+        .lock-input::placeholder {
+            font-size: 0.75rem;
+            font-weight: 300;
+            letter-spacing: 0.05em;
+            text-transform: none;
+            color: #71717a;
+            opacity: 0.7;
+        }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.16,1,0.3,1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        .premium-border-glow {
+            position: relative;
+            border-radius: 2rem;
+            padding: 2px;
+            background-color: #b9880e;
+            overflow: hidden;
+            box-shadow: 0 0 35px rgba(185,136,14,0.15);
+            transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+        }
+        .premium-border-glow:hover { transform: scale(1.005); }
+        .premium-border-glow::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(
+                from 0deg, 
+                transparent 0deg, 
+                transparent 175deg, 
+                rgba(255, 222, 89, 0.6) 178deg, 
+                #ffffff 180deg, 
+                rgba(255, 222, 89, 0.6) 182deg, 
+                transparent 185deg, 
+                transparent 360deg
+            );
+            animation: rotate-border 12s linear infinite;
+            z-index: 0;
+        }
+        @keyframes rotate-border {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .premium-border-inner {
+            position: relative;
+            z-index: 1;
+            background-color: #ffffff;
+            border-radius: calc(2rem - 2px);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .accordion-content { 
+            max-height: 0; 
+            overflow: hidden; 
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), padding 0.3s ease; 
+        }
+        .accordion-item.open .accordion-content { 
+            max-height: 500px; 
+        }
+        .accordion-item.open .acc-arrow { transform: rotate(180deg); }
+        .acc-arrow { transition: transform 0.3s; }
+
+        @media print {
+            #lock-screen, #navbar, #cta-float, .no-print { display: none !important; }
+            .reveal { opacity: 1 !important; transform: none !important; }
+            html, body {
+                background: #ffffff !important;
+                color: #000000 !important;
+                overflow: visible !important;
+                height: auto !important;
+            }
+            .premium-border-glow { background: #e5e7eb !important; border: 1px solid #d1d5db !important; border-radius: 12px !important; box-shadow: none !important; }
+            .premium-border-glow::before { display: none !important; }
+            .premium-border-inner { background: #ffffff !important; border-radius: 12px !important; }
+        }
+    </style>
+</head>
+<body class="bg-[#fafafa] text-gray-800 antialiased overflow-hidden h-screen" id="body-root">
+
+<!-- ===================== TELA DE BLOQUEIO (LOCK SCREEN) ===================== -->
+<div id="lock-screen" class="fixed inset-0 z-[100] bg-[#09090b] flex flex-col items-center justify-center text-center p-4 transition-opacity duration-700 ease-out overflow-y-auto">
+    <div class="bg-grid absolute inset-0 opacity-10 pointer-events-none"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-brand-yellow/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+    <div class="relative w-20 h-20 border border-zinc-800 rounded-2xl flex items-center justify-center mb-8 bg-zinc-900/50">
+        <i data-lucide="shield-check" class="w-10 h-10 text-brand-yellow"></i>
+    </div>
+
+    <!-- Logo -->
+    <div class="relative flex flex-col items-center mb-6 z-10">
+        <div class="relative flex items-baseline leading-none">
+            <span class="font-bold text-[4.5rem] md:text-[5rem] text-gold-shine lowercase tracking-[-0.05em] leading-none">vısıon</span>
+            <span class="absolute -right-5 top-4 text-[1.1rem] text-brand-yellow font-bold">®</span>
+        </div>
+        <span class="text-[1.0rem] font-bold text-zinc-500 lowercase -mt-4 ml-2.5 text-center w-full" style="letter-spacing:0.53em;">tecnologia</span>
+    </div>
+
+    <div class="w-full max-w-sm space-y-5 z-10">
+        <div class="space-y-1.5">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-brand-yellow/30 bg-brand-yellow/10 mb-2">
+                <i data-lucide="lock" class="w-3.5 h-3.5 text-brand-yellow"></i>
+                <span class="text-brand-yellow text-[10px] font-bold uppercase tracking-widest">Acesso Institucional Restrito</span>
+            </div>
+            <h2 class="text-white font-bold text-2xl">DIRETORIA ADPESP</h2>
+            <p class="text-zinc-400 text-sm">A/C: Cardoso • Associação dos Delegados de Polícia de SP<br><span class="text-xs text-zinc-500">Diretoria 1123 • Centro Histórico — São Paulo / SP</span></p>
+        </div>
+
+        <div>
+            <!-- SENHAS CONFIGURADAS: ADPESP, ADPESP2026, CARDOSO, CARDOSO2026, DIRETORIA, VISION -->
+            <input type="password" id="password-input" class="lock-input w-full py-4 px-4" placeholder="digite sua senha" autocomplete="off">
+            <p id="error-msg" class="text-red-400 text-xs mt-2 hidden">
+                <span class="flex items-center justify-center gap-1"><i data-lucide="x-circle" class="w-4 h-4"></i> Credencial inválida. Tente novamente.</span>
+            </p>
+        </div>
+
+        <button onclick="checkPassword()" id="btn-unlock" class="w-full bg-brand-yellow hover:bg-brand-goldLight text-black font-bold py-4 rounded-2xl transition-all shadow-glow flex items-center justify-center gap-2 group relative overflow-hidden">
+            <div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 rounded-2xl"></div>
+            <i data-lucide="shield-check" class="w-5 h-5 relative z-10" id="unlock-icon"></i>
+            <span class="relative z-10 text-sm uppercase tracking-widest font-bold" id="unlock-text">Desbloquear Proposta</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 relative z-10 group-hover:translate-x-1 transition-transform" id="unlock-arrow"></i>
+        </button>
+
+        <p class="text-zinc-600 text-[10px] uppercase tracking-wider">Documento Executivo de Engenharia de Segurança · Vision Tecnologia © 2026</p>
+    </div>
+</div>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav id="navbar" class="fixed w-full z-50 top-0 bg-white/95 backdrop-blur-xl border-b border-gray-200/50 shadow-sm transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-20 items-center">
+            
+            <div class="flex items-center gap-4">
+                <div class="flex flex-col items-center justify-center cursor-pointer" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+                    <div class="relative flex items-baseline leading-none">
+                        <span class="font-bold text-[2.6rem] text-gold-shine lowercase tracking-[-0.05em] leading-none">vısıon</span>
+                        <span class="absolute -right-2.5 top-1.5 text-[0.6rem] text-brand-yellow font-bold">®</span>
+                    </div>
+                    <span class="text-[0.6rem] font-bold text-gray-400 lowercase -mt-2 ml-1.5" style="letter-spacing:0.53em;">tecnologia</span>
+                </div>
+                <div class="h-8 w-px bg-gray-200 hidden sm:block"></div>
+                <div class="hidden sm:flex items-center">
+                    <span class="text-zinc-400 text-xs uppercase tracking-widest font-bold">Centro — SP</span>
+                </div>
+            </div>
+
+            <div class="hidden lg:flex items-center space-x-6 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                <a href="#diagnostico" class="hover:text-brand-yellow transition-colors">Engenharia</a>
+                <a href="#ficha-tecnica" class="hover:text-brand-yellow transition-colors">Resumo</a>
+                <a href="#fluxo" class="hover:text-brand-yellow transition-colors">Fluxo Diretoria</a>
+                <a href="#beneficios" class="hover:text-brand-yellow transition-colors">Benefícios</a>
+                <a href="#comparativo" class="hover:text-brand-yellow transition-colors">Opções</a>
+                <a href="#execucao" class="hover:text-brand-yellow transition-colors">Implantação</a>
+                <a href="#investimento" class="hover:text-brand-yellow transition-colors">Orçamento</a>
+                <a href="#faq" class="hover:text-brand-yellow transition-colors">FAQ</a>
+            </div>
+            <div class="flex items-center gap-3 sm:gap-4">
+                <button onclick="safePrint()" class="text-gray-400 hover:text-brand-yellow transition-colors flex items-center gap-1.5 p-2" title="Salvar em PDF">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    <span class="text-[10px] font-bold uppercase tracking-widest hidden sm:block">PDF</span>
+                </button>
+                <a href="#investimento" class="bg-zinc-900 text-white px-4 sm:px-5 py-2.5 rounded-full text-[10px] font-bold uppercase tracking-widest hover:bg-brand-yellow hover:text-black transition-all shadow-md whitespace-nowrap">
+                    Ver Opções
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<header class="pt-32 pb-14 lg:pt-40 relative overflow-hidden bg-white">
+    <div class="absolute inset-0 bg-grid pointer-events-none"></div>
+    <div class="absolute right-0 top-0 -translate-y-1/4 translate-x-1/4 w-[800px] h-[800px] bg-brand-yellow/5 rounded-full blur-[120px] pointer-events-none"></div>
+    
+    <div class="max-w-7xl mx-auto px-4 relative z-10">
+        <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+            
+            <!-- Coluna Texto -->
+            <div class="w-full lg:w-1/2 text-center lg:text-left animate-slide-up">
+                
+                <div class="flex flex-col md:flex-row items-center lg:items-start gap-4 mb-8">
+                    <div class="text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-brand-yellow/30 bg-brand-yellow/5 text-brand-yellow text-[9px] font-bold uppercase tracking-widest shadow-xs">
+                            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                            PROJETO CONTROLE DE ACESSO #ADPESP-DIR-2026
+                        </div>
+                    </div>
+                </div>
+                
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-[1.05] tracking-tight mb-6">
+                    Segurança Facial Corporativa <br><span class="text-gold-shine">para a Diretoria da ADPESP.</span>
+                </h1>
+                
+                <h2 class="text-sm md:text-base text-gray-500 max-w-xl mx-auto lg:mx-0 font-medium mt-6 leading-relaxed">
+                    Cardoso, após analisarmos em detalhe o vídeo da entrada da <strong class="font-bold text-gray-900">Diretoria (Sala 1123)</strong>, estruturamos uma solução elegante para a porta de vidro temperado — <strong class="font-bold text-gray-900">sem furação no vidro</strong>, com acabamento invisível, autonomia contra quedas de energia e <strong class="font-bold text-gray-900">atendimento integrado na mesa da secretária</strong>.
+                </h2>
+            </div>
+
+            <!-- Coluna Vídeo Player / Apresentação -->
+            <div class="w-full lg:w-1/2 mt-4 lg:mt-0 animate-slide-up px-4 sm:px-6 lg:px-0" style="animation-delay: 200ms;">
+                <div class="relative w-full max-w-lg mx-auto group z-10 mt-4">
+                    <div class="relative w-full aspect-video bg-black border-[6px] md:border-[10px] border-zinc-800 rounded-t-[1rem] md:rounded-t-[1.5rem] overflow-hidden shadow-2xl">
+                        
+                        <video id="vision-video" class="w-full h-full object-cover cursor-pointer opacity-90" autoplay muted loop playsinline>
+                            <source src="https://res.cloudinary.com/dptcuckhf/video/upload/v1771711323/Vict%C3%B3ria_-_Vision_gdqnrk.mp4" type="video/mp4">
+                        </video>
+                        
+                        <div id="unmute-overlay" class="absolute inset-0 bg-black/50 backdrop-blur-sm flex flex-col items-center justify-center cursor-pointer transition-opacity duration-500 z-30 hover:bg-black/40">
+                            <div class="bg-brand-yellow text-black font-bold px-6 py-3 md:px-8 md:py-4 rounded-full flex items-center gap-2 md:gap-3 shadow-glow animate-pulse transform group-hover:scale-105 transition-all">
+                                <i data-lucide="volume-2" class="w-4 h-4 fill-black"></i>
+                                <span class="text-[10px] font-bold tracking-wide uppercase">Clique para Ouvir a Apresentação</span>
+                            </div>
+                        </div>
+                        <div class="absolute top-1.5 md:top-2 left-1/2 -translate-x-1/2 w-1.5 h-1.5 md:w-2 md:h-2 bg-zinc-950 rounded-full z-20"></div>
+                    </div>
+                    <div class="relative w-[108%] -ml-[4%] sm:w-[112%] sm:-ml-[6%] h-3 md:h-5 bg-gradient-to-b from-zinc-300 to-zinc-400 rounded-b-xl md:rounded-b-2xl shadow-[0_20px_40px_rgba(0,0,0,0.5)] flex justify-center border-t border-zinc-200">
+                        <div class="w-1/5 h-1.5 md:h-2 bg-zinc-300 rounded-b-md shadow-inner"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</header>
+
+<!-- ===================== AUTORIDADE E PROXIMIDADE ===================== -->
+<section class="py-8 bg-gray-50 border-y border-gray-200/50 no-print">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-6">
+        
+        <div class="flex items-center gap-4">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google Logo" class="h-6 md:h-7 w-auto object-contain shrink-0" onerror="this.style.display='none'" />
+            <div class="h-8 w-px bg-gray-300"></div>
+            <div class="flex flex-col text-left">
+                <span class="text-gray-900 font-extrabold text-sm tracking-tight leading-none">Segurança Corporativa &amp; Institucional</span>
+                <span class="text-[10px] text-gray-500 font-bold uppercase tracking-wider mt-1">Base Paulista — Atendimento Ágil no Centro Histórico</span>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+            <span class="text-3xl font-black text-gray-900">5.0</span>
+            <div class="flex text-amber-500 gap-0.5">
+                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+            </div>
+            <div class="h-6 w-px bg-gray-300 hidden sm:block"></div>
+            <p class="text-xs font-bold text-gray-500 uppercase tracking-widest hidden sm:block">Projetos de alto padrão com acabamento limpo</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ===================== ANÁLISE DO LOCAL E ENGENHARIA ===================== -->
+<section id="diagnostico" class="py-24 bg-gradient-to-b from-[#fbfbfb] to-white border-b border-gray-200/60 relative">
+    <div class="absolute inset-0 bg-dots pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 relative z-10">
+        <div class="text-center mb-16 reveal">
+            <span class="text-brand-yellow font-bold uppercase tracking-widest text-xs">Análise Técnica do Vídeo Enviado</span>
+            <h2 class="text-3xl md:text-5xl font-extrabold text-gray-900 mt-3 font-sans leading-tight">Engenharia Sob Medida para a Porta da Diretoria</h2>
+            <p class="text-gray-500 mt-4 max-w-2xl mx-auto text-lg leading-relaxed font-sans">
+                A estrutura atual da sala 1123 oferece condições ideais para uma instalação discreta, robusta e com padrão institucional:
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 reveal">
+            
+            <!-- Pillar 1 -->
+            <div class="bg-white border border-gray-200/80 rounded-3xl p-8 text-left shadow-sm flex flex-col group hover:border-brand-yellow/30 transition-all duration-300 justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-50 flex items-center justify-center text-emerald-600 mb-6 border border-emerald-200">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-950 text-xl mb-4 font-sans">1. Zero Furação no Vidro Temperado</h4>
+                    <p class="font-sans text-sm text-gray-600 leading-relaxed">
+                        Aproveitamos o perfil superior metálico e a mola de piso já existente para instalar o travamento eletromagnético com fixação dedicada para vidro — preservando 100% da integridade e da estética da porta.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Pillar 2 -->
+            <div class="bg-white border border-gray-200/80 rounded-3xl p-8 text-left shadow-sm flex flex-col group hover:border-brand-yellow/30 transition-all duration-300 justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-brand-yellow/10 flex items-center justify-center text-brand-goldDark mb-6 border border-brand-yellow/20">
+                        <i data-lucide="sparkles" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-950 text-xl mb-4 font-sans">2. Acabamento Limpo e Invisível</h4>
+                    <p class="font-sans text-sm text-gray-600 leading-relaxed">
+                        Com os pontos elétricos próximos e o acesso acima do forro/bandeira, acomodamos a fonte nobreak e todo o cabeamento de forma oculta, sem canaletas aparentes poluindo o corredor da Diretoria.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Pillar 3 -->
+            <div class="bg-white border border-gray-200/80 rounded-3xl p-8 text-left shadow-sm flex flex-col group hover:border-brand-yellow/30 transition-all duration-300 justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-50 flex items-center justify-center text-emerald-600 mb-6 border border-emerald-200">
+                        <i data-lucide="video" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-950 text-xl mb-4 font-sans">3. Recepção Integrada à Secretária</h4>
+                    <p class="font-sans text-sm text-gray-600 leading-relaxed">
+                        Diretores e colaboradores autorizados entram em menos de 1 segundo pelo rosto. Visitantes sem cadastro acionam a secretária, que identifica quem está na porta e libera o acesso com total controle.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ===================== RESUMO EXECUTIVO DO PROJETO ===================== -->
+<section id="ficha-tecnica" class="py-20 bg-zinc-950 text-white relative overflow-hidden border-y border-zinc-800">
+    <div class="bg-grid absolute inset-0 opacity-10 pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 relative z-10">
+        
+        <div class="text-center mb-14 reveal">
+            <span class="text-brand-yellow font-bold uppercase tracking-widest text-xs">Parâmetros do Projeto</span>
+            <h2 class="text-3xl md:text-5xl font-extrabold text-white mt-2 font-sans">Resumo Executivo — Diretoria ADPESP</h2>
+            <p class="text-zinc-400 mt-3 max-w-2xl mx-auto text-sm md:text-base font-sans">
+                Escopo consolidado para a porta principal da Diretoria no Centro Histórico de São Paulo:
+            </p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 reveal">
+            
+            <div class="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-4 text-center flex flex-col items-center justify-center">
+                <i data-lucide="building-2" class="w-6 h-6 text-brand-yellow mb-2"></i>
+                <span class="text-[10px] text-zinc-500 font-bold uppercase tracking-wider mb-1">Instituição</span>
+                <span class="text-xs font-bold text-white font-sans">ADPESP — Dir. 1123</span>
+            </div>
+
+            <div class="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-4 text-center flex flex-col items-center justify-center">
+                <i data-lucide="map-pin" class="w-6 h-6 text-brand-yellow mb-2"></i>
+                <span class="text-[10px] text-zinc-500 font-bold uppercase tracking-wider mb-1">Localização</span>
+                <span class="text-xs font-bold text-white font-sans">Centro / SP</span>
+            </div>
+
+            <div class="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-4 text-center flex flex-col items-center justify-center">
+                <i data-lucide="scan-face" class="w-6 h-6 text-brand-yellow mb-2"></i>
+                <span class="text-[10px] text-zinc-500 font-bold uppercase tracking-wider mb-1">Entrada</span>
+                <span class="text-xs font-bold text-white font-sans">Facial + Tag + QR</span>
+            </div>
+
+            <div class="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-4 text-center flex flex-col items-center justify-center">
+                <i data-lucide="log-out" class="w-6 h-6 text-brand-yellow mb-2"></i>
+                <span class="text-[10px] text-zinc-500 font-bold uppercase tracking-wider mb-1">Saída Interna</span>
+                <span class="text-xs font-bold text-white font-sans">Botão No Touch</span>
+            </div>
+
+            <div class="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-4 text-center flex flex-col items-center justify-center">
+                <i data-lucide="battery-charging" class="w-6 h-6 text-brand-yellow mb-2"></i>
+                <span class="text-[10px] text-zinc-500 font-bold uppercase tracking-wider mb-1">Energia</span>
+                <span class="text-xs font-bold text-emerald-400 font-sans">Nobreak Oculto</span>
+            </div>
+
+            <div class="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-4 text-center flex flex-col items-center justify-center">
+                <i data-lucide="clock" class="w-6 h-6 text-brand-yellow mb-2"></i>
+                <span class="text-[10px] text-zinc-500 font-bold uppercase tracking-wider mb-1">Implantação</span>
+                <span class="text-xs font-bold text-white font-sans">1 Dia Útil</span>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- ===================== FLUXO DE ACESSO DA DIRETORIA ===================== -->
+<section id="fluxo" class="py-24 bg-white relative">
+    <div class="max-w-7xl mx-auto px-4 relative z-10">
+        
+        <div class="text-center mb-16 reveal">
+            <span class="text-brand-yellow font-bold uppercase tracking-widest text-xs font-sans">Dinâmica do Dia a Dia</span>
+            <h2 class="text-3xl md:text-5xl font-extrabold text-gray-900 mt-3 font-sans">Como Funciona na Prática</h2>
+            <p class="text-gray-500 mt-4 max-w-2xl mx-auto text-base md:text-lg leading-relaxed font-sans">
+                Unimos rigor de controle institucional com máxima fluidez para diretores, equipe interna e visitantes:
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto reveal">
+            
+            <!-- Lado Externo -->
+            <div class="bg-[#fafafa] border border-gray-200 rounded-3xl p-8 hover:border-brand-yellow/40 transition-all shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-[10px] font-extrabold bg-brand-yellow/10 text-brand-goldDark px-3 py-1 rounded-full uppercase tracking-wider font-sans">LADO EXTERNO — CORREDOR</span>
+                        <i data-lucide="scan-face" class="w-5 h-5 text-brand-yellow"></i>
+                    </div>
+                    <h3 class="font-extrabold text-gray-900 text-xl mb-2 font-sans">Entrada da Diretoria (Alvenaria Esquerda)</h3>
+                    <p class="text-xs text-gray-500 mb-6 font-sans">Identificação biométrica discreta, rápida e à prova de fraudes.</p>
+
+                    <ul class="space-y-3 font-sans text-xs text-gray-700 mb-6">
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                            <span><strong>Leitura Facial Ultrarrápida (&lt;0,2s):</strong> Abertura imediata ao se aproximar da porta, sem precisar procurar chaves, cartões ou tocar em botões.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                            <span><strong>Proteção Inteligente Anti-Fraude:</strong> Tecnologia 3D que bloqueia tentativas de acesso utilizando fotos ou vídeos em telas de celular.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                            <span><strong>Múltiplos Modos de Acesso:</strong> Além da face, permite liberação por cartão de proximidade, tag ou convite temporário via QR Code para reuniões agendadas.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                            <span><strong>Chamada para Visitantes:</strong> Quem não possui cadastro aciona a secretária diretamente pelo terminal externo.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="pt-4 border-t border-gray-200 text-[11px] font-bold text-gray-500 flex items-center gap-1.5 font-sans">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-brand-yellow"></i> Controle rigoroso com registro completo de horários
+                </div>
+            </div>
+
+            <!-- Lado Interno -->
+            <div class="bg-[#fafafa] border border-gray-200 rounded-3xl p-8 hover:border-brand-yellow/40 transition-all shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-[10px] font-extrabold bg-brand-yellow/10 text-brand-goldDark px-3 py-1 rounded-full uppercase tracking-wider font-sans">LADO INTERNO — RECEPÇÃO &amp; SECRETÁRIA</span>
+                        <i data-lucide="monitor-check" class="w-5 h-5 text-brand-yellow"></i>
+                    </div>
+                    <h3 class="font-extrabold text-gray-900 text-xl mb-2 font-sans">Saída Prática e Comando na Mesa</h3>
+                    <p class="text-xs text-gray-500 mb-6 font-sans">Autonomia total para a secretária gerenciar acessos e liberar visitantes.</p>
+
+                    <ul class="space-y-3 font-sans text-xs text-gray-700 mb-6">
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                            <span><strong>Saída Sem Contato (No Touch):</strong> Botão com sensor de aproximação e LED indicativo na parte interna — basta aproximar a mão para abrir a porta com higiene e praticidade.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                            <span><strong>Gestão Centralizada sem Mensalidade:</strong> Software local gratuito no computador da secretária para cadastrar pessoas, definir permissões e emitir relatórios de entrada.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                            <span><strong>Atendimento em Áudio e Vídeo (Opção 2):</strong> Monitor touch dedicado na mesa da secretária — o visitante toca na porta, aparece em vídeo ao vivo e ela destrava em 1 clique.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                            <span><strong>Travamento Seguro com Nobreak:</strong> Mesmo em quedas de energia no prédio, a porta permanece protegida e operando normalmente com bateria interna.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="pt-4 border-t border-gray-200 text-[11px] font-bold text-gray-500 flex items-center gap-1.5 font-sans">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-brand-yellow"></i> Conforto operacional sem interromper a rotina
+                </div>
+            </div>
+
+        </div>
+
+        <!-- DEMONSTRAÇÃO EM VÍDEO DO FUNCIONAMENTO -->
+        <div class="mt-16 max-w-5xl mx-auto reveal">
+            <div class="bg-zinc-950 text-white rounded-[2rem] p-6 sm:p-10 border border-zinc-800 shadow-2xl relative overflow-hidden">
+                <div class="bg-grid absolute inset-0 opacity-10 pointer-events-none"></div>
+                <div class="absolute -top-24 -right-24 w-72 h-72 bg-brand-yellow/10 rounded-full blur-[90px] pointer-events-none"></div>
+
+                <div class="flex flex-col md:flex-row items-center gap-8 md:gap-12 relative z-10">
+                    <!-- Vídeo Vertical em Moldura Smartphone -->
+                    <div class="w-full max-w-[260px] sm:max-w-[280px] shrink-0 mx-auto">
+                        <div class="relative rounded-[2.2rem] p-2.5 bg-zinc-900 border-[4px] border-zinc-700 shadow-2xl">
+                            <div class="w-20 h-4 bg-zinc-900 rounded-b-xl absolute top-2 left-1/2 -translate-x-1/2 z-20"></div>
+                            <div class="relative w-full aspect-[9/16] bg-black rounded-[1.6rem] overflow-hidden">
+                                <video id="demo-facial-video" class="w-full h-full object-cover" controls playsinline preload="metadata">
+                                    <source src="https://res.cloudinary.com/dptcuckhf/video/upload/v1779472606/YTDown_Shorts_Controle-de-acesso-facial-Intelbras-SS35_Media_1dvh4e3mdL8_001_1080p_smpeil.mp4" type="video/mp4">
+                                </video>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Texto Explicativo -->
+                    <div class="text-center md:text-left space-y-5 flex-1">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-brand-yellow/30 bg-brand-yellow/10 text-brand-yellow text-[10px] font-bold uppercase tracking-widest">
+                            <i data-lucide="play-circle" class="w-3.5 h-3.5"></i> Demonstração Real
+                        </div>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight font-sans">
+                            Veja na Prática a Velocidade do Reconhecimento Facial
+                        </h3>
+                        <p class="text-zinc-300 text-sm leading-relaxed font-sans">
+                            Assista a este vídeo rápido para visualizar como a entrada da Diretoria funciona no dia a dia: aproximação natural, leitura instantânea em menos de 1 segundo e destravamento suave sem contato físico.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-left">
+                            <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-3.5 flex items-start gap-2.5">
+                                <i data-lucide="zap" class="w-4 h-4 text-brand-yellow shrink-0 mt-0.5"></i>
+                                <span class="text-xs text-zinc-300"><strong>Sem filas ou espera:</strong> Liberação imediata ao se aproximar da porta.</span>
+                            </div>
+                            <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-3.5 flex items-start gap-2.5">
+                                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                                <span class="text-xs text-zinc-300"><strong>Segurança 3D:</strong> Impede tentativas com fotos ou vídeos no celular.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ===================== BENEFÍCIOS E VISUAL DA SOLUÇÃO ===================== -->
+<section id="beneficios" class="py-24 bg-[#f8f9fa] border-t border-gray-200/60 relative">
+    <div class="max-w-7xl mx-auto px-4 relative z-10">
+        
+        <div class="text-center mb-16 reveal">
+            <span class="text-brand-yellow font-bold uppercase tracking-widest text-xs font-sans">Design Corporativo &amp; Benefícios</span>
+            <h2 class="text-3xl md:text-5xl font-extrabold text-gray-900 mt-3 font-sans">Benefícios Entregues de Ponta a Ponta</h2>
+            <p class="text-gray-500 mt-4 max-w-2xl mx-auto text-base md:text-lg leading-relaxed font-sans">
+                Cada item da solução combina estética discreta, alta confiabilidade institucional e zero dor de cabeça na rotina da Diretoria:
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+            
+            <!-- Benefício 1: Facial -->
+            <div class="bg-white border border-gray-200/80 rounded-3xl p-6 text-left shadow-sm flex flex-col group hover:border-brand-yellow/30 transition-all duration-300 justify-between">
+                <div>
+                    <div class="w-full aspect-video bg-[#fafafa] rounded-2xl overflow-hidden flex items-center justify-center mb-5 relative border border-gray-200 shadow-inner p-3">
+                        <img src="https://res.cloudinary.com/dptcuckhf/image/upload/v1770745467/ss-3532-mf-w-frontal_2_c82tua.png" alt="Terminal de Reconhecimento Facial" class="w-28 h-28 object-contain filter drop-shadow-md group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/240x160/f4f4f5/71717a?text=Acesso+Facial'">
+                        <span class="absolute bottom-2 right-3 text-[9px] text-gray-400 font-semibold uppercase">Entrada Facial</span>
+                    </div>
+                    <h4 class="font-bold text-gray-950 text-base mb-2 font-sans">Biometria Facial de Alta Precisão</h4>
+                    <p class="text-xs text-gray-500 leading-relaxed font-sans">
+                        Leitura instantânea mesmo em diferentes iluminações, com inteligência artificial que impede fraudes por foto ou vídeo e registra automaticamente todos os acessos.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Benefício 2: Botão No Touch -->
+            <div class="bg-white border border-gray-200/80 rounded-3xl p-6 text-left shadow-sm flex flex-col group hover:border-brand-yellow/30 transition-all duration-300 justify-between">
+                <div>
+                    <div class="w-full aspect-video bg-[#fafafa] rounded-2xl overflow-hidden flex items-center justify-center mb-5 relative border border-gray-200 shadow-inner p-3">
+                        <img src="https://res.cloudinary.com/dptcuckhf/image/upload/v1779473336/bt_4000-front_led_verde_1_i7qgar.png" alt="Botão de Saída Sem Contato No Touch" class="w-28 h-28 object-contain filter drop-shadow-md group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/240x160/f4f4f5/71717a?text=Saida+No+Touch'">
+                        <span class="absolute bottom-2 right-3 text-[9px] text-emerald-600 font-semibold uppercase">Saída No Touch</span>
+                    </div>
+                    <h4 class="font-bold text-gray-950 text-base mb-2 font-sans">Saída Higiênica Sem Contato</h4>
+                    <p class="text-xs text-gray-500 leading-relaxed font-sans">
+                        Acionamento interno por aproximação da mão com anel de LED indicativo. Mais sofisticação, higiene e durabilidade na saída da Diretoria, sem desgaste mecânico.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Benefício 3: Nobreak + Bateria -->
+            <div class="bg-white border border-gray-200/80 rounded-3xl p-6 text-left shadow-sm flex flex-col group hover:border-brand-yellow/30 transition-all duration-300 justify-between">
+                <div>
+                    <div class="w-full aspect-video bg-[#fafafa] rounded-2xl overflow-hidden flex items-center justify-center mb-5 relative border border-gray-200 shadow-inner p-3">
+                        <img src="https://res.cloudinary.com/dptcuckhf/image/upload/v1771601853/FlyerDigital_FA_1220_S_bateria_03-removebg-preview_bunqno.png" alt="Sistema de Alimentação Ininterrupta com Bateria" class="w-28 h-28 object-contain filter drop-shadow-md group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/240x160/f4f4f5/71717a?text=Nobreak+Oculto'">
+                        <span class="absolute bottom-2 right-3 text-[9px] text-gray-400 font-semibold uppercase">Energia Protegida</span>
+                    </div>
+                    <h4 class="font-bold text-gray-950 text-base mb-2 font-sans">Autonomia Ininterrupta Oculta</h4>
+                    <p class="text-xs text-gray-500 leading-relaxed font-sans">
+                        Fonte nobreak com bateria selada escondida acima do forro mantém a porta travada e operando normalmente mesmo em quedas de energia no edifício.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Benefício 4: Monitor Touch de Vídeo na Mesa -->
+            <div class="bg-white border border-gray-200/80 rounded-3xl p-6 text-left shadow-sm flex flex-col group hover:border-brand-yellow/30 transition-all duration-300 justify-between">
+                <div>
+                    <div class="w-full aspect-video bg-[#fafafa] rounded-2xl overflow-hidden flex items-center justify-center mb-5 relative border border-gray-200 shadow-inner p-3">
+                        <img src="https://res.cloudinary.com/dptcuckhf/image/upload/v1796762645/terminal-de-videoporteiro-tvip-2210_us6znj.webp" alt="Monitor Touch de Áudio e Vídeo para Mesa da Secretária" class="w-28 h-28 object-contain filter drop-shadow-md group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/240x160/f4f4f5/71717a?text=Monitor+de+Video'">
+                        <span class="absolute bottom-2 right-3 text-[9px] text-brand-goldDark font-semibold uppercase">Vídeo na Mesa (Op. 2)</span>
+                    </div>
+                    <h4 class="font-bold text-gray-950 text-base mb-2 font-sans">Monitor Touch de Vídeo na Mesa</h4>
+                    <p class="text-xs text-gray-500 leading-relaxed font-sans">
+                        Tela dedicada na mesa da secretária para visualizar e conversar com visitantes sem cadastro em tempo real, liberando a porta de vidro com apenas um clique.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ===================== COMPARATIVO DAS 2 DINÂMICAS ===================== -->
+<section id="comparativo" class="py-24 bg-white border-b border-gray-200/60 relative">
+    <div class="max-w-7xl mx-auto px-4 relative z-10">
+        
+        <div class="text-center mb-16 reveal">
+            <span class="text-brand-yellow font-bold uppercase tracking-widest text-xs font-sans">Comparativo de Operação</span>
+            <h2 class="text-3xl md:text-5xl font-extrabold text-gray-900 mt-3 font-sans">Qual Dinâmica Atende Melhor a Diretoria?</h2>
+            <p class="text-gray-500 mt-4 max-w-2xl mx-auto text-base md:text-lg leading-relaxed font-sans">
+                Como o vídeo destacou a posição estratégica da mesa da secretária, preparamos duas configurações completas — ambas sem mensalidade:
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto reveal">
+            
+            <!-- Dinâmica 1 -->
+            <div class="bg-gray-50 border border-gray-200 rounded-3xl p-8 text-left flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute top-0 right-0 bg-gray-200 text-gray-700 text-[9px] font-bold px-4 py-1 rounded-bl-2xl uppercase tracking-wider">Opção 1 — Essencial</div>
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-white border border-gray-200 flex items-center justify-center text-gray-700 mb-6">
+                        <i data-lucide="laptop" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-extrabold text-gray-900 text-2xl mb-2 font-sans">Gestão pelo PC da Secretária</h3>
+                    <p class="text-xs text-gray-500 mb-6 font-sans">Ideal quando o foco principal é o acesso rápido da equipe e cadastros via computador.</p>
+
+                    <div class="space-y-3.5 font-sans text-sm text-gray-700 mb-6">
+                        <div class="flex items-start gap-2.5 py-1.5 border-b border-gray-200/70">
+                            <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                            <span>Entrada facial ultrarrápida para diretores e equipe</span>
+                        </div>
+                        <div class="flex items-start gap-2.5 py-1.5 border-b border-gray-200/70">
+                            <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                            <span>Abertura remota, cadastros e relatórios pelo computador</span>
+                        </div>
+                        <div class="flex items-start gap-2.5 py-1.5 border-b border-gray-200/70">
+                            <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                            <span>Travamento sem furar o vidro + nobreak oculto + saída No Touch</span>
+                        </div>
+                        <div class="flex items-start gap-2.5 py-1.5 text-gray-400">
+                            <i data-lucide="minus" class="w-4 h-4 shrink-0 mt-0.5"></i>
+                            <span>Sem tela de vídeo dedicada na mesa para visitantes tocarem</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white border border-gray-200 text-gray-700 p-3.5 rounded-2xl text-xs font-semibold flex items-center gap-2">
+                    <i data-lucide="info" class="w-4 h-4 shrink-0 text-brand-yellow"></i>
+                    <span>Software local gratuito — zero taxa mensal recorrente.</span>
+                </div>
+            </div>
+
+            <!-- Dinâmica 2 -->
+            <div class="bg-emerald-50/50 border border-emerald-300 rounded-3xl p-8 text-left flex flex-col justify-between relative overflow-hidden shadow-lg">
+                <div class="absolute top-0 right-0 bg-emerald-600 text-white text-[9px] font-bold px-4 py-1 rounded-bl-2xl uppercase tracking-wider shadow-sm">Opção 2 — Recomendada</div>
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 flex items-center justify-center text-emerald-700 mb-6 border border-emerald-200">
+                        <i data-lucide="monitor-play" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-extrabold text-gray-900 text-2xl mb-2 font-sans">Monitor Touch de Vídeo na Mesa</h3>
+                    <p class="text-xs text-gray-500 mb-6 font-sans">Resolve o fluxo completo de autoridades e visitantes sem cadastro com máxima praticidade.</p>
+
+                    <div class="space-y-3.5 font-sans text-sm text-gray-700 mb-6">
+                        <div class="flex items-start gap-2.5 py-1.5 border-b border-emerald-200/60">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                            <span><strong>Tudo da Opção 1</strong> (facial, vidro preservado, nobreak e saída No Touch)</span>
+                        </div>
+                        <div class="flex items-start gap-2.5 py-1.5 border-b border-emerald-200/60">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                            <span><strong>Chamada em Áudio e Vídeo ao Vivo:</strong> Visitante toca no leitor e aparece na tela da secretária</span>
+                        </div>
+                        <div class="flex items-start gap-2.5 py-1.5 border-b border-emerald-200/60">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                            <span><strong>Liberação em 1 Clique:</strong> Destrava a porta direto na tela touch, sem precisar alternar janelas no PC</span>
+                        </div>
+                        <div class="flex items-start gap-2.5 py-1.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                            <span><strong>Independência Total:</strong> Funciona mesmo se o computador da mesa estiver desligado ou bloqueado</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-emerald-200/80 text-emerald-950 p-3.5 rounded-2xl text-xs font-extrabold flex items-center gap-2">
+                    <i data-lucide="award" class="w-4 h-4 shrink-0 text-emerald-700"></i>
+                    <span>Experiência completa de recepção executiva por apenas R$ 760,00 de diferença.</span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- ===================== CRONOGRAMA DE IMPLANTAÇÃO ===================== -->
+<section id="execucao" class="py-24 bg-[#f8f9fa] border-b border-gray-200/60 relative">
+    <div class="max-w-7xl mx-auto px-4 relative z-10">
+        
+        <div class="text-center mb-16 reveal">
+            <span class="text-brand-yellow font-bold uppercase tracking-widest text-xs font-sans">Execução Ágil e Organizada</span>
+            <h2 class="text-3xl md:text-5xl font-extrabold text-gray-900 mt-3 font-sans">Implantação em 1 Dia Útil</h2>
+            <p class="text-gray-500 mt-4 max-w-2xl mx-auto text-base md:text-lg leading-relaxed font-sans">
+                Trabalho limpo, silencioso e agendado em horário conveniente para não interferir nas reuniões da Diretoria:
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto reveal">
+            
+            <!-- Etapa 1 -->
+            <div class="bg-white border border-gray-200/80 rounded-3xl p-8 text-left shadow-sm relative overflow-hidden flex flex-col justify-between">
+                <div class="absolute top-0 right-0 bg-brand-yellow/10 text-brand-goldDark text-xs font-extrabold px-4 py-2 rounded-bl-2xl">
+                    ETAPA 01
+                </div>
+                <div>
+                    <div class="w-12 h-12 bg-brand-yellow/10 rounded-2xl flex items-center justify-center text-brand-goldDark mb-6">
+                        <i data-lucide="cable" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="font-extrabold text-gray-900 text-xl mb-3 font-sans">1. Infraestrutura Oculta &amp; Energia</h4>
+                    <p class="text-gray-600 text-xs leading-relaxed mb-4 font-sans">
+                        Passagem interna e discreta do cabeamento aproveitando a bandeira superior e pontos elétricos existentes, além da acomodação oculta do sistema nobreak com bateria.
+                    </p>
+                </div>
+                <div class="pt-4 border-t border-gray-100 text-[11px] font-semibold text-gray-500 flex items-center gap-1.5 font-sans">
+                    <i data-lucide="check" class="w-4 h-4 text-emerald-600"></i> Zero fios soltos ou canaletas aparentes
+                </div>
+            </div>
+
+            <!-- Etapa 2 -->
+            <div class="bg-white border border-gray-200/80 rounded-3xl p-8 text-left shadow-sm relative overflow-hidden flex flex-col justify-between">
+                <div class="absolute top-0 right-0 bg-brand-yellow/10 text-brand-goldDark text-xs font-extrabold px-4 py-2 rounded-bl-2xl">
+                    ETAPA 02
+                </div>
+                <div>
+                    <div class="w-12 h-12 bg-brand-yellow/10 rounded-2xl flex items-center justify-center text-brand-goldDark mb-6">
+                        <i data-lucide="wrench" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="font-extrabold text-gray-900 text-xl mb-3 font-sans">2. Fixação na Porta &amp; Alinhamento</h4>
+                    <p class="text-gray-600 text-xs leading-relaxed mb-4 font-sans">
+                        Montagem do travamento eletromagnético sem furação no vidro, instalação do leitor facial na alvenaria lateral, botão de saída No Touch interno e validação da regulagem da mola de piso.
+                    </p>
+                </div>
+                <div class="pt-4 border-t border-gray-100 text-[11px] font-semibold text-gray-500 flex items-center gap-1.5 font-sans">
+                    <i data-lucide="check" class="w-4 h-4 text-emerald-600"></i> Fechamento suave e travamento preciso
+                </div>
+            </div>
+
+            <!-- Etapa 3 -->
+            <div class="bg-white border border-gray-200/80 rounded-3xl p-8 text-left shadow-sm relative overflow-hidden flex flex-col justify-between">
+                <div class="absolute top-0 right-0 bg-emerald-100 text-emerald-800 text-xs font-extrabold px-4 py-2 rounded-bl-2xl">
+                    ETAPA 03
+                </div>
+                <div>
+                    <div class="w-12 h-12 bg-emerald-100 rounded-2xl flex items-center justify-center text-emerald-700 mb-6">
+                        <i data-lucide="check-check" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="font-extrabold text-gray-900 text-xl mb-3 font-sans">3. Configuração &amp; Treinamento</h4>
+                    <p class="text-gray-600 text-xs leading-relaxed mb-4 font-sans">
+                        Instalação do software no computador (e do monitor touch na Opção 2), testes em tempo real com simulação de queda de energia, cadastros iniciais e treinamento prático da secretária.
+                    </p>
+                </div>
+                <div class="pt-4 border-t border-gray-100 text-[11px] font-semibold text-gray-500 flex items-center gap-1.5 font-sans">
+                    <i data-lucide="check" class="w-4 h-4 text-emerald-600"></i> Entrega pronta para uso imediato
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- ===================== MATRIZ DE GARANTIA E DOSSIÊ ===================== -->
+<section class="py-20 bg-white border-b border-gray-200/60 relative">
+    <div class="max-w-5xl mx-auto px-4 relative z-10">
+        <div class="bg-gradient-to-br from-zinc-900 to-black text-white rounded-3xl p-8 md:p-12 shadow-2xl relative overflow-hidden">
+            <div class="absolute -bottom-10 -right-10 w-64 h-64 bg-brand-yellow/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8 relative z-10">
+                <div class="text-left space-y-4 max-w-xl">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-brand-yellow/30 bg-brand-yellow/10 text-brand-yellow text-[10px] font-extrabold uppercase tracking-widest">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Compromisso Institucional Vision
+                    </div>
+                    <h3 class="text-2xl md:text-3xl font-extrabold text-white leading-tight font-sans">Documentação Completa &amp; Garantia Integral</h3>
+                    <p class="text-zinc-300 text-xs md:text-sm leading-relaxed font-sans">
+                        Entregamos o projeto com Nota Fiscal, dossiê técnico contendo credenciais administrativas exclusivas da ADPESP, orientações de backup do banco biométrico e Certificado de Garantia Integral de 12 meses cobrindo equipamentos e mão de obra.
+                    </p>
+                </div>
+
+                <div class="shrink-0 flex flex-col items-center justify-center p-6 bg-zinc-800/80 border border-zinc-700/80 rounded-2xl text-center min-w-[220px]">
+                    <i data-lucide="award" class="w-10 h-10 text-brand-yellow mb-2"></i>
+                    <span class="text-3xl font-black text-white font-sans">12 MESES</span>
+                    <span class="text-[10px] text-zinc-400 font-bold uppercase tracking-widest mt-1">Garantia Total (Peças + M.O.)</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== PROPOSTA DE INVESTIMENTO ===================== -->
+<section id="investimento" class="py-20 md:py-28 bg-[#fafafa] relative overflow-hidden">
+    <div class="absolute inset-0 bg-dots pointer-events-none z-0"></div>
+    <div class="max-w-7xl mx-auto px-4 relative z-10">
+
+        <div class="text-center mb-10 md:mb-12 reveal">
+            <span class="text-brand-yellow font-bold uppercase tracking-widest text-xs font-sans">Investimento Chave na Mão</span>
+            <h2 class="text-2xl md:text-5xl font-extrabold text-gray-900 mt-2 md:mt-3 font-sans">Escolha a Configuração Ideal</h2>
+            <p class="text-gray-500 mt-3 md:mt-4 max-w-2xl mx-auto text-sm md:text-lg leading-relaxed px-4 font-sans">
+                Valores completos com todos os equipamentos, infraestrutura de fixação, mão de obra especializada, treinamento e zero mensalidade:
+            </p>
+        </div>
+
+        <!-- TOGGLE DE PAGAMENTO (PIX VS CARTÃO 12X) -->
+        <div class="flex flex-col items-center justify-center mb-10 md:mb-12 reveal">
+            <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3 font-sans">Selecione a Forma de Pagamento:</p>
+            <div class="bg-gray-100 p-1.5 rounded-full grid grid-cols-2 relative shadow-inner w-full max-w-sm">
+                <div id="toggle-bg" class="absolute top-1.5 bottom-1.5 left-1.5 w-[calc(50%-6px)] bg-white rounded-full shadow-sm transition-transform duration-300 ease-in-out" style="transform: translateX(0%);"></div>
+                
+                <button onclick="setPaymentMode('avista')" id="btn-avista" class="relative z-10 px-4 py-2.5 text-xs md:text-sm font-bold text-gray-900 transition-colors text-center rounded-full focus:outline-none font-sans">À Vista (PIX)</button>
+                <button onclick="setPaymentMode('parcelado')" id="btn-parcelado" class="relative z-10 px-4 py-2.5 text-xs md:text-sm font-bold text-gray-500 transition-colors text-center rounded-full focus:outline-none hover:text-black font-sans">Cartão (Até 12x)</button>
+            </div>
+
+            <!-- Seletor de Parcelas Cartão -->
+            <div id="installment-container" class="mt-4 md:mt-6 flex flex-col items-center transition-all duration-300 opacity-0 pointer-events-none hidden">
+                <div class="relative">
+                    <select id="installment-select" class="appearance-none bg-white border border-gray-300 text-gray-950 text-xs md:text-sm font-bold rounded-xl focus:ring-brand-yellow focus:border-brand-yellow block w-52 md:w-64 p-2.5 md:p-3 pl-3 md:pl-4 pr-8 md:pr-10 shadow-sm outline-none cursor-pointer hover:border-gray-400 transition-colors font-sans" onchange="updatePrices()">
+                        <option value="1">1x no cartão</option>
+                        <option value="2">2x no cartão</option>
+                        <option value="3">3x no cartão</option>
+                        <option value="4">4x no cartão</option>
+                        <option value="6">6x no cartão</option>
+                        <option value="10">10x no cartão</option>
+                        <option value="12" selected>12x no cartão</option>
+                    </select>
+                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 md:px-3 text-brand-yellow">
+                        <i data-lucide="chevron-down" class="w-3 h-3 md:w-4 md:h-4"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CARDS DAS 2 OPÇÕES LADO A LADO -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 md:gap-8 max-w-6xl mx-auto items-stretch reveal">
+            
+            <!-- OPÇÃO 1 -->
+            <div class="bg-white border border-gray-200 rounded-[2rem] p-5 md:p-8 shadow-sm flex flex-col relative overflow-hidden hover:border-brand-yellow/40 transition-all">
+                <div class="mb-5 text-center md:text-left">
+                    <span class="inline-block bg-gray-100 text-gray-700 text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-widest mb-3">OPÇÃO 01 — ESSENCIAL</span>
+                    <h3 class="font-bold text-gray-900 text-lg md:text-2xl leading-tight font-sans">Acesso Facial + Gestão pelo PC da Secretária</h3>
+                    <p class="text-xs text-gray-500 mt-1.5 font-sans">Segurança completa na porta de vidro com abertura remota e relatórios no computador.</p>
+                </div>
+
+                <div class="mb-6 p-4 md:p-5 bg-gray-50 border border-gray-200/80 rounded-2xl min-h-[155px] flex flex-col items-center justify-center text-center">
+                    <div class="w-full" id="price-opt1"></div>
+                </div>
+
+                <div class="space-y-2.5 mb-8 flex-1 text-left font-sans">
+                    <h4 class="font-semibold text-gray-700 text-xs uppercase tracking-wider mb-3">Benefícios inclusos:</h4>
+
+                    <div class="flex items-start gap-2.5 p-3 bg-[#fafafa] border border-gray-200/80 rounded-xl">
+                        <i data-lucide="check-square" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                        <p class="text-xs text-gray-800 leading-relaxed"><strong>Entrada Facial Ultrarrápida (&lt;0,2s):</strong> Reconhecimento biométrico com IA anti-fraude, além de acesso por tag e QR Code.</p>
+                    </div>
+
+                    <div class="flex items-start gap-2.5 p-3 bg-[#fafafa] border border-gray-200/80 rounded-xl">
+                        <i data-lucide="check-square" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                        <p class="text-xs text-gray-800 leading-relaxed"><strong>Travamento Sem Furar o Vidro:</strong> Fechadura eletromagnética de alta força com fixação dedicada para vidro temperado e validação da mola de piso.</p>
+                    </div>
+
+                    <div class="flex items-start gap-2.5 p-3 bg-[#fafafa] border border-gray-200/80 rounded-xl">
+                        <i data-lucide="check-square" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                        <p class="text-xs text-gray-800 leading-relaxed"><strong>Autonomia + Saída Sem Contato (No Touch):</strong> Nobreak com bateria selada oculto + botão interno por aproximação com LED indicativo.</p>
+                    </div>
+
+                    <div class="flex items-start gap-2.5 p-3 bg-[#fafafa] border border-gray-200/80 rounded-xl">
+                        <i data-lucide="check-square" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                        <p class="text-xs text-gray-800 leading-relaxed"><strong>Software Gratuito no PC da Secretária:</strong> Cadastros, histórico de acessos e abertura remota sem nenhuma mensalidade.</p>
+                    </div>
+
+                    <div class="flex items-start gap-2.5 p-3 bg-[#fafafa] border border-gray-200/80 rounded-xl">
+                        <i data-lucide="wrench" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                        <p class="text-xs text-gray-800 leading-relaxed"><strong>Instalação Limpa, Treinamento &amp; Garantia:</strong> Mão de obra completa, insumos de acabamento oculto e 12 meses de garantia total.</p>
+                    </div>
+                </div>
+
+                <a id="btn-aprova-opt1" href="#" target="_blank" rel="noopener noreferrer" class="w-full bg-zinc-900 hover:bg-zinc-800 text-white font-bold py-4 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-md text-[11px] md:text-xs uppercase tracking-widest group mt-auto font-sans text-center px-3">
+                    <span>Aprovar Opção 1</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform shrink-0"></i>
+                </a>
+            </div>
+
+            <!-- OPÇÃO 2 (RECOMENDADA) -->
+            <div class="premium-border-glow group relative z-20 w-full">
+                <div class="premium-border-inner flex flex-col relative bg-white p-5 md:p-8">
+                    <div class="absolute top-0 right-0 w-28 h-28 bg-brand-yellow/10 rounded-full blur-[40px] pointer-events-none"></div>
+                    <div class="absolute top-4 right-4 z-20">
+                        <span class="bg-brand-yellow text-black text-[9px] md:text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-widest shadow-glow">Recomendada</span>
+                    </div>
+
+                    <div class="mb-5 text-center md:text-left relative z-10">
+                        <span class="inline-block bg-brand-yellow/10 text-brand-goldDark text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-widest mb-3">OPÇÃO 02 — COMPLETA</span>
+                        <h3 class="font-bold text-gray-900 text-lg md:text-2xl leading-tight font-sans">Sistema Completo + Monitor Touch de Vídeo na Mesa</h3>
+                        <p class="text-xs text-gray-500 mt-1.5 font-sans">Fluxo completo para diretoria e visitantes com chamada em vídeo ao vivo e destravamento em 1 clique.</p>
+                    </div>
+
+                    <div class="mb-6 p-4 md:p-5 bg-brand-yellow/5 border border-brand-yellow/20 rounded-2xl min-h-[155px] flex flex-col items-center justify-center text-center relative z-10">
+                        <div class="w-full" id="price-opt2"></div>
+                    </div>
+
+                    <div class="space-y-2.5 mb-8 flex-1 relative z-10 text-left font-sans">
+                        <h4 class="font-semibold text-gray-700 text-xs uppercase tracking-wider mb-3">Todos os benefícios da Opção 1, mais:</h4>
+
+                        <div class="flex items-start gap-2.5 p-3 bg-emerald-50/70 border border-emerald-200 rounded-xl shadow-xs">
+                            <i data-lucide="video" class="w-4 h-4 text-emerald-700 shrink-0 mt-0.5"></i>
+                            <p class="text-xs text-gray-900 leading-relaxed"><strong>Monitor Touch de Áudio e Vídeo na Mesa da Secretária:</strong> Visitantes sem cadastro tocam no leitor externo e aparecem em vídeo ao vivo diretamente na tela dedicada.</p>
+                        </div>
+
+                        <div class="flex items-start gap-2.5 p-3 bg-white border border-gray-200 rounded-xl shadow-xs">
+                            <i data-lucide="check-square" class="w-4 h-4 text-brand-yellow shrink-0 mt-0.5"></i>
+                            <p class="text-xs text-gray-800 leading-relaxed"><strong>Abertura em 1 Toque (Sem Depender do PC):</strong> A secretária conversa, valida a identidade visualmente e libera a porta de vidro em um clique, sem interromper suas tarefas no computador.</p>
+                        </div>
+
+                        <div class="flex items-start gap-2.5 p-3 bg-white border border-gray-200 rounded-xl shadow-xs">
+                            <i data-lucide="check-square" class="w-4 h-4 text-brand-yellow shrink-0 mt-0.5"></i>
+                            <p class="text-xs text-gray-800 leading-relaxed"><strong>Infraestrutura Dedicada até a Recepção:</strong> Passagem de cabeamento de dados exclusivo até a mesa, com acabamento discreto e integração total ao sistema facial.</p>
+                        </div>
+
+                        <div class="flex items-start gap-2.5 p-3 bg-white border border-gray-200 rounded-xl shadow-xs">
+                            <i data-lucide="check-square" class="w-4 h-4 text-brand-yellow shrink-0 mt-0.5"></i>
+                            <p class="text-xs text-gray-800 leading-relaxed"><strong>Base Completa Inclusa:</strong> Acesso facial anti-fraude, travamento sem furar o vidro, nobreak oculto com bateria, saída No Touch, software gratuito e zero mensalidade.</p>
+                        </div>
+
+                        <div class="mt-3 bg-brand-yellow/10 border border-brand-yellow/30 p-3 rounded-xl flex items-center justify-center gap-2 shadow-xs text-center">
+                            <i data-lucide="award" class="w-4 h-4 text-brand-yellow shrink-0 animate-pulse"></i>
+                            <p class="text-xs text-gray-800 leading-tight"><strong>GARANTIA CORPORATIVA:</strong> 12 Meses de Garantia Total (Equipamentos + Mão de Obra).</p>
+                        </div>
+                    </div>
+
+                    <a id="btn-aprova-opt2" href="#" target="_blank" rel="noopener noreferrer" class="w-full bg-brand-yellow hover:bg-brand-goldLight text-black font-bold py-4 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-glow-md text-[11px] md:text-xs uppercase tracking-widest group relative overflow-hidden mt-auto z-10 font-sans text-center px-3">
+                        <div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 rounded-2xl"></div>
+                        <span class="relative z-10">Aprovar Opção 2 (Recomendada)</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 relative z-10 group-hover:translate-x-1 transition-transform shrink-0"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section id="faq" class="py-24 bg-white border-t border-gray-200/60 font-sans">
+    <div class="max-w-3xl mx-auto px-4">
+        <div class="text-center mb-14 reveal">
+            <span class="text-brand-yellow font-bold uppercase tracking-widest text-xs">Dúvidas Frequentes</span>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mt-3">Esclarecimentos para a Diretoria</h2>
+        </div>
+        
+        <div class="space-y-4 reveal" id="accordion">
+            
+            <div class="accordion-item bg-[#fafafa] rounded-2xl border border-gray-200/80 shadow-xs overflow-hidden transition-all hover:border-brand-yellow/50">
+                <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-6 text-left font-bold text-gray-900 focus:outline-none font-sans">
+                    <span>É necessário furar a porta de vidro temperado para instalar a fechadura?</span>
+                    <i data-lucide="chevron-down" class="w-5 h-5 text-brand-yellow acc-arrow shrink-0"></i>
+                </button>
+                <div class="accordion-content text-left">
+                    <p class="px-6 pb-6 text-gray-600 text-sm leading-relaxed font-sans">Não! Utilizamos fixação mecânica específica para vidro temperado combinada ao perfil superior já existente na entrada da Diretoria. A porta permanece 100% intacta, sem risco estrutural e com acabamento corporativo limpo.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item bg-[#fafafa] rounded-2xl border border-gray-200/80 shadow-xs overflow-hidden transition-all hover:border-brand-yellow/50">
+                <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-6 text-left font-semibold text-gray-800 focus:outline-none font-sans">
+                    <span>O que acontece se faltar energia elétrica no prédio?</span>
+                    <i data-lucide="chevron-down" class="w-5 h-5 text-brand-yellow acc-arrow shrink-0"></i>
+                </button>
+                <div class="accordion-content text-left">
+                    <p class="px-6 pb-6 text-gray-600 text-sm leading-relaxed font-sans">O projeto já inclui alimentação ininterrupta (nobreak) com bateria selada instalada de forma oculta. Em caso de queda de energia, a bateria assume automaticamente sem reiniciar o leitor facial, mantendo a porta travada com segurança e o acesso funcionando normalmente.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item bg-[#fafafa] rounded-2xl border border-gray-200/80 shadow-xs overflow-hidden transition-all hover:border-brand-yellow/50">
+                <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-6 text-left font-semibold text-gray-800 focus:outline-none font-sans">
+                    <span>Existe alguma mensalidade ou taxa recorrente para a ADPESP?</span>
+                    <i data-lucide="chevron-down" class="w-5 h-5 text-brand-yellow acc-arrow shrink-0"></i>
+                </button>
+                <div class="accordion-content text-left">
+                    <p class="px-6 pb-6 text-gray-600 text-sm leading-relaxed font-sans">Nenhuma! Todos os equipamentos tornam-se patrimônio permanente da associação e o software de gestão funciona localmente no computador da secretária de forma gratuita, sem licenças mensais ou cobranças por usuário cadastrado.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item bg-[#fafafa] rounded-2xl border border-gray-200/80 shadow-xs overflow-hidden transition-all hover:border-brand-yellow/50">
+                <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-6 text-left font-semibold text-gray-800 focus:outline-none font-sans">
+                    <span>Como funciona para visitantes ou autoridades que ainda não têm cadastro?</span>
+                    <i data-lucide="chevron-down" class="w-5 h-5 text-brand-yellow acc-arrow shrink-0"></i>
+                </button>
+                <div class="accordion-content text-left">
+                    <p class="px-6 pb-6 text-gray-600 text-sm leading-relaxed font-sans">Na Opção 2 (Recomendada), o visitante toca no terminal externo, a chamada em áudio e vídeo abre na hora no monitor touch da mesa da secretária e ela libera a porta com um clique. Além disso, em ambas as opções, a secretária pode enviar convites temporários via QR Code ou acionar a abertura pelo computador.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ===================== CTA FINAL ===================== -->
+<section class="py-28 bg-[#09090b] relative overflow-hidden font-sans">
+    <div class="bg-grid absolute inset-0 opacity-10 pointer-events-none z-0"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-yellow/10 rounded-full blur-[100px] pointer-events-none z-0"></div>
+    
+    <div class="max-w-4xl mx-auto px-4 text-center relative z-10 reveal">
+        <span class="text-brand-yellow font-bold uppercase tracking-widest text-xs mb-4 block font-sans">Próximo Passo</span>
+        <h2 class="text-3xl md:text-5xl font-extrabold text-white leading-tight mb-6 font-sans">
+            Controle de acesso à altura da <br><span class="text-gold-shine">Diretoria da ADPESP.</span>
+        </h2>
+        <p class="text-zinc-400 text-lg mb-10 leading-relaxed max-w-2xl mx-auto font-sans">
+            Cardoso, nossa base fica a poucos minutos do Centro Histórico. Assim que a Diretoria definir a opção preferida, formalizamos a documentação com CNPJ e agendamos a implantação em 1 dia útil.
+        </p>
+
+        <a href="https://wa.me/5511930816696?text=Ol%C3%A1%20Gabriel,%20analisei%20a%20proposta%20de%20controle%20de%20acesso%20facial%20para%20a%20Diretoria%20da%20ADPESP%20e%20gostaria%20de%20alinhar%20os%20pr%C3%B3ximos%20passos." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 bg-brand-yellow hover:bg-brand-goldLight text-black font-bold px-10 py-5 rounded-full transition-all shadow-glow-md text-sm uppercase tracking-widest transform hover:scale-[1.03]">
+            <i data-lucide="check-circle" class="w-5 h-5"></i>
+            Falar com Gabriel no WhatsApp
+            <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+        </a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-black py-16 text-center border-t border-zinc-900 group font-sans">
+    <div class="max-w-4xl mx-auto px-4 font-sans">
+        
+        <div class="flex flex-col items-center justify-center leading-none opacity-40 group-hover:opacity-100 transition-opacity duration-500 cursor-default mb-10">
+            <div class="flex flex-col items-center">
+                <div class="relative flex items-baseline leading-none">
+                    <span class="font-bold text-[3.5rem] text-white lowercase tracking-[-0.05em] leading-none">vısıon</span>
+                    <span class="absolute -right-3.5 top-2.5 text-[0.75rem] text-brand-yellow font-bold">®</span>
+                </div>
+                <span class="text-[0.75rem] font-bold text-zinc-500 lowercase -mt-3 ml-1.5 text-center w-full" style="letter-spacing: 0.53em;">tecnologia</span>
+            </div>
+        </div>
+
+        <div class="text-zinc-500 text-xs md:text-sm leading-relaxed space-y-1 mb-8 opacity-60">
+            <p><strong>A/C Cardoso</strong> | ADPESP — Diretoria (Sala 1123) — Centro Histórico — São Paulo / SP</p>
+            <p>Proposta Comercial #ADPESP-DIR-2026 | Validade: 15 dias</p>
+        </div>
+
+        <div class="inline-flex items-center justify-center gap-2 border border-zinc-800 bg-zinc-900/50 px-5 py-2.5 rounded-full mb-6 shadow-sm">
+            <i data-lucide="lock" class="w-3.5 h-3.5 text-brand-yellow"></i>
+            <span class="text-[10px] md:text-xs text-zinc-400 uppercase tracking-widest font-bold">Documento confidencial restrito à Diretoria da ADPESP</span>
+        </div>
+        
+        <p class="text-[10px] text-zinc-700 uppercase tracking-widest font-bold mt-6 font-sans">Projetos de Rede, Segurança IP &amp; Controle de Acesso Corporativo e Institucional</p>
+    </div>
+</footer>
+
+<!-- WHATSAPP CTA FLUTUANTE -->
+<div id="cta-float" class="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 opacity-0 translate-y-10 pointer-events-none transition-all duration-500">
+    <a href="https://wa.me/5511930816696?text=Ol%C3%A1%20Gabriel,%20tenho%20uma%20d%C3%BAvida%20sobre%20a%20proposta%20de%20acesso%20facial%20da%20Diretoria%20da%20ADPESP." target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 sm:gap-3 bg-brand-yellow text-black font-bold px-4 py-3.5 sm:px-6 sm:py-4 rounded-full shadow-glow-md hover:shadow-glow transition-all group font-sans">
+        <i data-lucide="message-circle" class="w-5 h-5"></i>
+        <span class="text-xs sm:text-sm tracking-wide uppercase">Falar com Gabriel</span>
+        <i data-lucide="arrow-right" class="w-4 h-4 hidden sm:block group-hover:translate-x-1 transition-transform"></i>
+    </a>
+</div>
+
+<!-- ===================== SCRIPTS ===================== -->
+<script>
+    function safePrint() {
+        try {
+            window.print();
+        } catch (err) {
+            console.warn('Impressão indisponível no ambiente:', err);
+        }
+    }
+
+    function initIcons() {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+            try {
+                window.lucide.createIcons();
+            } catch (err) {
+                console.warn('Erro ao carregar ícones:', err);
+            }
+        }
+    }
+    document.addEventListener("DOMContentLoaded", initIcons);
+
+    function checkPassword() {
+        const inputEl = document.getElementById('password-input');
+        if (!inputEl) return;
+
+        const input = inputEl.value;
+        const errorMsg = document.getElementById('error-msg');
+        const formattedInput = input.trim().toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        
+        const btnUnlock = document.getElementById('btn-unlock');
+        const unlockIcon = document.getElementById('unlock-icon');
+        const unlockText = document.getElementById('unlock-text');
+        const unlockArrow = document.getElementById('unlock-arrow');
+        
+        const validPasswords = ['ADPESP', 'ADPESP2026', 'CARDOSO', 'CARDOSO2026', 'DIRETORIA', 'VISION'];
+
+        if (validPasswords.includes(formattedInput)) {
+            if (btnUnlock) btnUnlock.disabled = true;
+            if (unlockText) unlockText.textContent = "Validando Acesso...";
+            if (unlockIcon) unlockIcon.setAttribute('class', 'w-5 h-5 relative z-10 animate-spin text-black');
+            if (unlockArrow) unlockArrow.style.display = 'none';
+
+            setTimeout(() => {
+                const lockScreen = document.getElementById('lock-screen');
+                if (lockScreen) lockScreen.style.opacity = '0';
+
+                const video = document.getElementById("vision-video");
+                if (video && video.paused) {
+                    video.muted = true;
+                    video.play().catch(e => {});
+                }
+
+                if (window.clarity) {
+                    try {
+                        window.clarity("consent");
+                        window.clarity("identify", "cardoso-adpesp", undefined, undefined, "Cardoso (Diretoria ADPESP)");
+                        window.clarity("set", "Proposta", "Projeto_Facial_ADPESP_Diretoria");
+                        window.clarity("event", "Proposta_Desbloqueada");
+                    } catch(e){}
+                }
+
+                if (window.gtag) {
+                    try {
+                        gtag('event', 'proposta_desbloqueada', {
+                            'event_category': 'Engajamento',
+                            'event_label': 'Cardoso - Diretoria ADPESP'
+                        });
+                    } catch(e){}
+                }
+
+                fetch('https://api.staticforms.dev/submit', {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        accessKey: "sf_077ej49gjha153gk3m6ceecf",
+                        subject: "🚨 ALERTA: Proposta Acessada (Cardoso / Diretoria ADPESP)",
+                        name: "Sistema Vision",
+                        email: "diretoria@visionsp.com.br",
+                        message: "O cliente Cardoso (Diretoria da ADPESP) abriu a proposta de controle de acesso facial!\n\n👤 Responsável: Cardoso\n🔑 Senha Utilizada: " + input + "\n🏢 Instituição: ADPESP — Diretoria 1123 (Centro / SP)\n🕒 Horário: " + new Date().toLocaleString('pt-BR')
+                    })
+                }).catch(() => console.log('Log local mantido.'));
+
+                setTimeout(() => { 
+                    if (lockScreen) lockScreen.style.display = 'none'; 
+                    const htmlRoot = document.getElementById('html-root');
+                    if (htmlRoot) {
+                        htmlRoot.classList.remove('overflow-hidden', 'h-screen');
+                        htmlRoot.classList.add('overflow-x-hidden');
+                    }
+                    document.body.classList.remove('overflow-hidden', 'h-screen');
+                    updatePrices();
+                }, 700);
+
+            }, 800);
+
+        } else {
+            if (errorMsg) errorMsg.classList.remove('hidden');
+            inputEl.style.borderColor = 'rgba(239,68,68,0.5)';
+            setTimeout(() => {
+                if (errorMsg) errorMsg.classList.add('hidden');
+                inputEl.style.borderColor = '';
+            }, 3000);
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const pwdInput = document.getElementById('password-input');
+        if (pwdInput) {
+            pwdInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    checkPassword();
+                }
+            });
+        }
+    });
+
+    function toggleAccordion(button) {
+        const item = button.closest('.accordion-item');
+        if (!item) return;
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+    }
+
+    // Valores fechados ADPESP — Diretoria
+    // Opção 1 (Gestão PC): PIX R$ 4.200,00 | 12x R$ 420,00 (Total R$ 5.040,00)
+    // Opção 2 (Com Monitor Touch de Vídeo): PIX R$ 4.960,00 | 12x R$ 496,00 (Total R$ 5.952,00)
+    const pricingData = {
+        opt1: {
+            pixExact: 4200.00,
+            cardTotal12x: 5040.00
+        },
+        opt2: {
+            pixExact: 4960.00,
+            cardTotal12x: 5952.00
+        }
+    };
+
+    let currentPaymentMode = 'avista'; // 'avista' | 'parcelado'
+
+    function formatExactCurrency(val) {
+        return val.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function calculateCardTotal(pixVal, cardTotal12x, installments) {
+        if (installments >= 12) return cardTotal12x;
+        const factor = 1 + (((cardTotal12x / pixVal) - 1) * (installments / 12));
+        return pixVal * factor;
+    }
+
+    function setPaymentMode(mode) {
+        currentPaymentMode = mode;
+        const bg = document.getElementById('toggle-bg');
+        const btnPix = document.getElementById('btn-avista');
+        const btnParcelado = document.getElementById('btn-parcelado');
+        const selectContainer = document.getElementById('installment-container');
+
+        [btnPix, btnParcelado].forEach(btn => {
+            if (btn) {
+                btn.classList.remove('text-gray-900', 'text-black');
+                btn.classList.add('text-gray-500');
+            }
+        });
+
+        if (mode === 'avista') {
+            if (bg) bg.style.transform = 'translateX(0%)';
+            if (btnPix) {
+                btnPix.classList.remove('text-gray-500');
+                btnPix.classList.add('text-gray-900');
+            }
+            if (selectContainer) {
+                selectContainer.classList.add('opacity-0', 'pointer-events-none');
+                setTimeout(() => { if (currentPaymentMode !== 'parcelado' && selectContainer) selectContainer.classList.add('hidden'); }, 200);
+            }
+        } else {
+            if (bg) bg.style.transform = 'translateX(100%)';
+            if (btnParcelado) {
+                btnParcelado.classList.remove('text-gray-500');
+                btnParcelado.classList.add('text-gray-900');
+            }
+            if (selectContainer) {
+                selectContainer.classList.remove('hidden');
+                setTimeout(() => { if (currentPaymentMode === 'parcelado' && selectContainer) selectContainer.classList.remove('opacity-0', 'pointer-events-none'); }, 10);
+            }
+        }
+
+        updatePrices();
+    }
+
+    function renderPriceBox(containerId, data, accentColorClass) {
+        const container = document.getElementById(containerId);
+        const select = document.getElementById('installment-select');
+        if (!container) return;
+
+        if (currentPaymentMode === 'avista') {
+            container.innerHTML = `
+                <div class="flex flex-col items-center w-full animate-fade-in font-sans">
+                    <p class="text-[9px] md:text-[10px] text-[#8a6208] uppercase tracking-widest font-bold mb-1">À Vista no PIX (Sem Juros)</p>
+                    <span class="text-3xl md:text-4xl font-black text-gray-900 tracking-tight mb-4">R$ ${formatExactCurrency(data.pixExact)}</span>
+                    
+                    <div class="w-full grid grid-cols-2 gap-2">
+                        <div class="bg-white border border-gray-200 rounded-xl py-2 px-2 flex flex-col items-center justify-center relative overflow-hidden shadow-xs">
+                            <div class="absolute top-0 left-0 w-1 h-full bg-[#34d399]"></div>
+                            <span class="text-[8px] font-bold uppercase tracking-wider text-gray-500">Sinal (50%)</span>
+                            <span class="text-xs md:text-sm font-bold text-gray-900">R$ ${formatExactCurrency(data.pixExact / 2)}</span>
+                        </div>
+                        <div class="bg-white border border-gray-200 rounded-xl py-2 px-2 flex flex-col items-center justify-center relative overflow-hidden shadow-xs">
+                            <div class="absolute top-0 left-0 w-1 h-full bg-[#c8a048]"></div>
+                            <span class="text-[8px] font-bold uppercase tracking-wider text-gray-500">Entrega (50%)</span>
+                            <span class="text-xs md:text-sm font-bold text-gray-900">R$ ${formatExactCurrency(data.pixExact / 2)}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        } else {
+            const inst = parseInt(select ? select.value : '12');
+            const totalVal = calculateCardTotal(data.pixExact, data.cardTotal12x, inst);
+            const instVal = totalVal / inst;
+
+            container.innerHTML = `
+                <div class="flex flex-col items-center w-full mt-1 mb-1 animate-fade-in font-sans">
+                    <div class="flex items-baseline justify-center gap-1.5 mb-2">
+                        <span class="text-lg md:text-xl font-bold ${accentColorClass}">${inst}x de R$</span> 
+                        <span class="text-3xl md:text-4xl font-black text-gray-900">${formatExactCurrency(instVal)}</span>
+                    </div>
+                    <div class="inline-flex items-center gap-1.5 bg-blue-50 border border-blue-200 text-blue-700 px-3 py-1 rounded-full w-fit shadow-xs mt-1 mb-2 font-sans">
+                        <i data-lucide="credit-card" class="w-3.5 h-3.5"></i>
+                        <span class="text-[10px] font-bold uppercase tracking-widest">Cartão de Crédito</span>
+                    </div>
+                    <p class="text-[10px] text-gray-500 font-medium font-sans">Total Parcelado: R$ ${formatExactCurrency(totalVal)}</p>
+                </div>
+            `;
+        }
+    }
+
+    function updateWhatsAppLinks() {
+        const btnOpt1 = document.getElementById('btn-aprova-opt1');
+        const btnOpt2 = document.getElementById('btn-aprova-opt2');
+        const select = document.getElementById('installment-select');
+        const inst = parseInt(select ? select.value : '12');
+
+        if (currentPaymentMode === 'avista') {
+            if (btnOpt1) {
+                const msg1 = `Olá Gabriel, analisei a proposta de controle de acesso facial da Diretoria da ADPESP e gostaríamos de aprovar a Opção 1 (Gestão pelo PC da Secretária) no valor de R$ ${formatExactCurrency(pricingData.opt1.pixExact)} à vista no PIX.`;
+                btnOpt1.href = "https://wa.me/5511930816696?text=" + encodeURIComponent(msg1);
+            }
+            if (btnOpt2) {
+                const msg2 = `Olá Gabriel, analisei a proposta de controle de acesso facial da Diretoria da ADPESP e gostaríamos de aprovar a Opção 2 (Completa com Monitor Touch de Vídeo na Mesa da Secretária) no valor de R$ ${formatExactCurrency(pricingData.opt2.pixExact)} à vista no PIX.`;
+                btnOpt2.href = "https://wa.me/5511930816696?text=" + encodeURIComponent(msg2);
+            }
+        } else {
+            const total1 = calculateCardTotal(pricingData.opt1.pixExact, pricingData.opt1.cardTotal12x, inst);
+            const total2 = calculateCardTotal(pricingData.opt2.pixExact, pricingData.opt2.cardTotal12x, inst);
+
+            if (btnOpt1) {
+                const msg1 = `Olá Gabriel, analisei a proposta de controle de acesso facial da Diretoria da ADPESP e gostaríamos de aprovar a Opção 1 (Gestão pelo PC da Secretária) parcelada em ${inst}x de R$ ${formatExactCurrency(total1 / inst)} no cartão.`;
+                btnOpt1.href = "https://wa.me/5511930816696?text=" + encodeURIComponent(msg1);
+            }
+            if (btnOpt2) {
+                const msg2 = `Olá Gabriel, analisei a proposta de controle de acesso facial da Diretoria da ADPESP e gostaríamos de aprovar a Opção 2 (Completa com Monitor Touch de Vídeo na Mesa da Secretária) parcelada em ${inst}x de R$ ${formatExactCurrency(total2 / inst)} no cartão.`;
+                btnOpt2.href = "https://wa.me/5511930816696?text=" + encodeURIComponent(msg2);
+            }
+        }
+    }
+
+    function updatePrices() {
+        renderPriceBox('price-opt1', pricingData.opt1, 'text-gray-700');
+        renderPriceBox('price-opt2', pricingData.opt2, 'text-brand-yellow');
+        updateWhatsAppLinks();
+        initIcons();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        setPaymentMode('avista');
+    });
+    window.addEventListener("load", () => {
+        updatePrices();
+    });
+
+    try {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.05 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    } catch(e) {
+        document.querySelectorAll('.reveal').forEach(el => el.classList.add('active'));
+    }
+
+    window.addEventListener('scroll', () => {
+        const navbar = document.getElementById('navbar');
+        const ctaFloat = document.getElementById('cta-float');
+        
+        if (window.scrollY > 50) {
+            if(navbar) navbar.classList.add('shadow-md');
+        } else {
+            if(navbar) navbar.classList.remove('shadow-md');
+        }
+
+        if (window.scrollY > 400) {
+            if(ctaFloat) {
+                ctaFloat.classList.remove('opacity-0', 'translate-y-10', 'pointer-events-none');
+                ctaFloat.classList.add('opacity-100', 'translate-y-0');
+            }
+        } else {
+            if(ctaFloat) {
+                ctaFloat.classList.remove('opacity-100', 'translate-y-0');
+                ctaFloat.classList.add('opacity-0', 'translate-y-10', 'pointer-events-none');
+            }
+        }
+    });
+
+    document.addEventListener("DOMContentLoaded", function() {
+        const video = document.getElementById("vision-video");
+        const overlay = document.getElementById("unmute-overlay");
+        if (video && overlay) {
+            overlay.addEventListener("click", function(e) {
+                e.stopPropagation(); 
+                video.muted = false;
+                video.loop = true; 
+                video.currentTime = 0;
+                video.play().catch(err => {});
+                overlay.style.opacity = "0";
+                setTimeout(() => { overlay.style.display = "none"; }, 500); 
+
+                if (window.clarity) {
+                    try { window.clarity("event", "Video_Assistido_VisionVideo_ADPESP"); } catch(err){}
+                }
+            });
+            video.addEventListener("click", function() {
+                if (overlay.style.display === "none") {
+                    if (video.paused) { video.play(); } else { video.pause(); }
+                }
+            });
+        }
+    });
+</script>
+</body>
+</html>
