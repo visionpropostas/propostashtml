@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth overflow-x-hidden" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto Executivo de CFTV | Oceanbra – Vision</title>
+    <meta name="description" content="Expansão e Modernização do Sistema de CFTV Corporativo para a Fábrica Oceanbra em Arujá – Vision Tecnologia">
+    <meta name="theme-color" content="#b9880e">
+    <meta name="robots" content="noindex, nofollow">
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700;800&family=Quicksand:wght@500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KTGEL92B0F"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-KTGEL92B0F');
+    </script>
+
+    <!-- Microsoft Clarity -->
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "vifq10es5o");
+    </script>
+
+    <!-- Configuração Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Outfit"', 'sans-serif'],
+                        logo: ['"League Spartan"', 'sans-serif'],
+                        tech: ['"Quicksand"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            yellow: '#b9880e',
+                            goldLight: '#FFDE59',
+                            goldDark: '#8a6208',
+                            black: '#09090b',
+                        }
+                    },
+                    boxShadow: {
+                        'glass': '0 4px 24px 0 rgba(0,0,0,0.04)',
+                        'premium': '0 16px 50px -10px rgba(0,0,0,0.08)',
+                        'premium-card': '0 16px 50px -10px rgba(0, 0, 0, 0.08)',
+                        'glow': '0 0 20px rgba(185,136,14,0.18)',
+                        'glow-md': '0 0 35px rgba(185,136,14,0.28)',
+                    },
+                    animation: {
+                        'slide-up': 'slideUp 0.9s cubic-bezier(0.16,1,0.3,1) forwards',
+                        'float': 'float 6s ease-in-out infinite',
+                        'fade-in': 'fadeIn 0.6s ease forwards',
+                        'shake': 'shake 0.4s cubic-bezier(.36,.07,.19,.97) both',
+                    },
+                    keyframes: {
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(32px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        shake: {
+                            '10%, 90%': { transform: 'translate3d(-2px, 0, 0)' },
+                            '20%, 80%': { transform: 'translate3d(4px, 0, 0)' },
+                            '30%, 50%, 70%': { transform: 'translate3d(-6px, 0, 0)' },
+                            '40%, 60%': { transform: 'translate3d(6px, 0, 0)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f9fafb; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #b9880e; }
+
+        /* Gradiente dourado animado */
+        .text-gold-shine {
+            background: linear-gradient(to right, #b9880e 20%, #FFDE59 50%, #b9880e 80%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: shine 4s linear infinite;
+        }
+        @keyframes shine { to { background-position: 200% center; } }
+
+        /* Padrões sutis de fundo */
+        .bg-grid {
+            background-image: linear-gradient(rgba(185,136,14,0.04) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(185,136,14,0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .bg-dots {
+            background-image: radial-gradient(#b9880e 1.2px, transparent 1.2px);
+            background-size: 22px 22px;
+            opacity: 0.035;
+        }
+
+        /* Input da tela de bloqueio */
+        .lock-input {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.12);
+            color: #FFDE59;
+            font-family: 'League Spartan', sans-serif;
+            font-size: 1.4rem;
+            text-align: center;
+            outline: none;
+            transition: all 0.3s ease;
+            letter-spacing: 0.2em;
+            border-radius: 14px;
+        }
+        .lock-input:focus {
+            border-color: #b9880e;
+            background: rgba(255,255,255,0.08);
+            box-shadow: 0 0 20px rgba(185,136,14,0.25);
+        }
+        .lock-input::placeholder {
+            color: #71717a;
+            font-size: 0.85rem;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+        }
+
+        /* Revelação suave ao rolar */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Acordeão FAQ */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.45s cubic-bezier(0.4,0,0.2,1);
+        }
+        .accordion-item.open .accordion-content {
+            max-height: 600px;
+        }
+        .accordion-item.open .acc-arrow {
+            transform: rotate(180deg);
+        }
+        .acc-arrow {
+            transition: transform 0.3s ease;
+        }
+
+        /* Borda Animada Premium */
+        .premium-border-glow {
+            position: relative;
+            border-radius: 2rem;
+            padding: 2px;
+            background-color: #b9880e;
+            overflow: hidden;
+            box-shadow: 0 0 35px rgba(185,136,14,0.15);
+            transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+        }
+        .premium-border-glow:hover {
+            transform: scale(1.005);
+        }
+        .premium-border-glow::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(
+                from 0deg,
+                transparent 0deg,
+                transparent 175deg,
+                rgba(255, 222, 89, 0.6) 178deg,
+                #ffffff 180deg,
+                rgba(255, 222, 89, 0.6) 182deg,
+                transparent 185deg,
+                transparent 360deg
+            );
+            animation: rotate-border 12s linear infinite;
+            z-index: 0;
+        }
+        @keyframes rotate-border {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .premium-border-inner {
+            position: relative;
+            z-index: 1;
+            background-color: #ffffff;
+            border-radius: calc(2rem - 2px);
+            height: 100%;
+            overflow: hidden;
+        }
+
+        /* Estilos de Impressão / Salvar em PDF */
+        @media print {
+            html, body {
+                height: auto !important;
+                overflow: visible !important;
+                background: #ffffff !important;
+            }
+            #lock-screen, #navbar, #cta-float {
+                display: none !important;
+            }
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+            .premium-border-glow::before {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-[#fafafa] text-gray-800 antialiased selection:bg-brand-yellow selection:text-white overflow-hidden h-screen" id="body-root">
+
+<!-- ===================== LOCK SCREEN ===================== -->
+<div id="lock-screen" class="fixed inset-0 z-[100] bg-[#09090b] flex flex-col items-center justify-center text-center p-4 transition-opacity duration-700 ease-out touch-none" style="overscroll-behavior: none;">
+    <div class="bg-grid absolute inset-0 opacity-10 pointer-events-none"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-brand-yellow/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+    <!-- Logo -->
+    <div class="relative flex flex-col items-center mb-10 z-10">
+        <div class="relative flex items-baseline leading-none">
+            <span class="font-logo font-bold text-[5.5rem] md:text-[6rem] text-gold-shine lowercase tracking-[-0.05em] leading-none">vısıon</span>
+            <span class="absolute -right-5 top-4 text-[1.1rem] text-brand-yellow font-bold">®</span>
+        </div>
+        <span class="font-tech text-[1.1rem] font-bold text-zinc-500 lowercase -mt-4 ml-2.5 text-center w-full" style="letter-spacing:0.53em;">business</span>
+    </div>
+
+    <div class="w-full max-w-sm space-y-5 z-10">
+        <div class="space-y-1.5">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-brand-yellow/30 bg-brand-yellow/10 mb-3">
+                <i data-lucide="lock" class="w-3.5 h-3.5 text-brand-yellow"></i>
+                <span class="text-brand-yellow text-[10px] font-bold uppercase tracking-widest">Acesso Corporativo Restrito</span>
+            </div>
+            <h2 class="text-white font-bold text-2xl">Oceanbra — Fábrica Arujá</h2>
+            <p class="text-zinc-400 text-sm">Projeto Executivo: Expansão CFTV (A/C Tiago Nascimento)</p>
+        </div>
+
+        <div>
+            <!-- SENHAS CONFIGURADAS: OCEANBRA2026, TIAGO2026 ou VISION -->
+            <input
+                type="password"
+                id="password-input"
+                class="lock-input w-full py-4 px-4"
+                placeholder="SENHA DE ACESSO"
+                autocomplete="off"
+                aria-label="Senha de acesso à proposta"
+            >
+            <p id="error-msg" class="text-red-400 text-xs mt-2 hidden" role="alert">
+                <span class="flex items-center justify-center gap-1.5">
+                    <i data-lucide="x-circle" class="w-4 h-4"></i> Credencial inválida. Tente novamente.
+                </span>
+            </p>
+        </div>
+
+        <button type="button" onclick="checkPassword()" class="w-full bg-brand-yellow hover:bg-brand-goldLight text-black font-bold py-4 rounded-2xl transition-all shadow-glow flex items-center justify-center gap-2 group relative overflow-hidden cursor-pointer">
+            <div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 rounded-2xl"></div>
+            <i data-lucide="shield-check" class="w-5 h-5 relative z-10"></i>
+            <span class="relative z-10 text-sm uppercase tracking-widest">Acessar Documento Técnico</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 relative z-10 group-hover:translate-x-1 transition-transform"></i>
+        </button>
+
+        <p class="text-zinc-600 text-xs">Documento restrito · Válido por 15 dias · Vision Business © 2026</p>
+    </div>
+</div>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav id="navbar" class="fixed w-full z-50 top-0 bg-white/90 backdrop-blur-xl border-b border-gray-200/50 shadow-sm transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-20 items-center">
+            <div class="flex flex-col items-center justify-center cursor-pointer" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
+                <div class="relative flex items-baseline leading-none">
+                    <span class="font-logo font-bold text-[2.6rem] text-gold-shine lowercase tracking-[-0.05em] leading-none">vısıon</span>
+                    <span class="absolute -right-2.5 top-1.5 text-[0.6rem] text-brand-yellow font-bold">®</span>
+                </div>
+                <span class="font-tech text-[0.6rem] font-bold text-gray-400 lowercase -mt-2 ml-1.5" style="letter-spacing:0.53em;">business</span>
+            </div>
+
+            <div class="hidden md:flex items-center space-x-7 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                <a href="#diagnostico" class="hover:text-brand-yellow transition-colors">Diagnóstico</a>
+                <a href="#solucao" class="hover:text-brand-yellow transition-colors">Equipamentos</a>
+                <a href="#cobertura" class="hover:text-brand-yellow transition-colors">Mapa de Pontos</a>
+                <a href="#empresa" class="hover:text-brand-yellow transition-colors">A Vision</a>
+                <a href="#investimento" class="hover:text-brand-yellow transition-colors">Investimento</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <button type="button" onclick="window.print()" class="text-gray-400 hover:text-brand-yellow transition-colors flex items-center gap-1.5 p-2 rounded-lg" title="Salvar em PDF">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    <span class="text-[10px] font-bold uppercase tracking-widest hidden sm:block">PDF</span>
+                </button>
+                <a href="#investimento" class="bg-zinc-900 text-white px-5 py-2.5 rounded-full text-[10px] font-bold uppercase tracking-widest hover:bg-brand-yellow hover:text-black transition-all shadow-md">
+                    Ver Projeto
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ===================== HERO COM VÍDEO ===================== -->
+<header class="pt-32 pb-20 lg:pt-40 relative overflow-hidden bg-[#f8f9fa]">
+    <div class="absolute inset-0 bg-grid pointer-events-none"></div>
+    <div class="absolute right-0 top-0 w-1/2 h-full bg-gradient-to-l from-white to-transparent z-0 pointer-events-none hidden lg:block"></div>
+
+    <div class="max-w-7xl mx-auto px-4 relative z-10">
+        <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+
+            <!-- Coluna de Texto -->
+            <div class="w-full lg:w-[55%] text-center lg:text-left animate-slide-up">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white border border-gray-200 text-gray-600 text-[10px] font-bold uppercase tracking-widest mb-8 mx-auto lg:mx-0 shadow-sm">
+                    <div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+                    Cliente <span class="text-brand-yellow drop-shadow-sm font-black">Oceanbra</span> | Arujá, SP
+                </div>
+
+                <h1 class="text-4xl md:text-5xl lg:text-[3.5rem] font-extrabold text-gray-900 leading-[1.08] tracking-tight mb-6">
+                    Monitoramento inteligente para a fábrica da <span class="text-gold-shine">Oceanbra.</span>
+                </h1>
+
+                <p class="text-base md:text-lg text-gray-500 max-w-xl mx-auto lg:mx-0 font-medium mt-6 leading-relaxed">
+                    Fim dos pontos cegos e máxima definição em cada setor. Modernizamos sua planta aproveitando o rack e as eletrocalhas existentes, levando imagem Full HD e áudio estratégico sem obras desnecessárias.
+                </p>
+
+                <div class="mt-10 flex flex-wrap items-center justify-center lg:justify-start gap-4">
+                    <div class="flex -space-x-3">
+                        <div class="w-10 h-10 rounded-full border-2 border-white bg-gray-100 flex items-center justify-center text-gray-500"><i data-lucide="cctv" class="w-4 h-4"></i></div>
+                        <div class="w-10 h-10 rounded-full border-2 border-white bg-gray-100 flex items-center justify-center text-gray-500"><i data-lucide="mic" class="w-4 h-4"></i></div>
+                        <div class="w-10 h-10 rounded-full border-2 border-white bg-brand-yellow/20 flex items-center justify-center text-brand-goldDark"><i data-lucide="hard-drive" class="w-4 h-4"></i></div>
+                    </div>
+                    <span class="text-xs font-bold text-gray-500 uppercase tracking-widest">Projeto Chave na Mão · 20 Câmeras Intelbras</span>
+                </div>
+            </div>
+
+            <!-- Coluna de Vídeo -->
+            <div class="w-full lg:w-[45%] mt-4 lg:mt-0 opacity-0 animate-slide-up" style="animation-delay: 200ms;">
+                <div class="relative w-full max-w-lg mx-auto group z-10 px-4 sm:px-0">
+                    <div class="relative w-full aspect-video bg-black border-[6px] md:border-[10px] border-zinc-800 rounded-t-[1rem] md:rounded-t-[1.5rem] overflow-hidden shadow-2xl">
+                        <!-- Vídeo Apresentação Vision -->
+                        <video id="vision-video" class="w-full h-full object-cover cursor-pointer opacity-90 transition-opacity duration-300" autoplay muted loop playsinline>
+                            <source src="https://res.cloudinary.com/dptcuckhf/video/upload/v1771711323/Vict%C3%B3ria_-_Vision_gdqnrk.mp4" type="video/mp4">
+                        </video>
+
+                        <!-- Overlay Clique para Ouvir -->
+                        <div id="unmute-overlay" class="absolute inset-0 bg-black/50 backdrop-blur-sm flex flex-col items-center justify-center cursor-pointer transition-opacity duration-500 z-30 hover:bg-black/40">
+                            <div class="bg-brand-yellow text-black font-bold px-6 py-3 rounded-full flex items-center gap-2 shadow-glow animate-pulse transform group-hover:scale-105 transition-all">
+                                <i data-lucide="volume-2" class="w-4 h-4 fill-black"></i>
+                                <span class="text-[10px] tracking-wide uppercase">Clique para Ouvir</span>
+                            </div>
+                        </div>
+
+                        <!-- Webcam mockup -->
+                        <div class="absolute top-1.5 md:top-2 left-1/2 -translate-x-1/2 w-1.5 h-1.5 md:w-2 md:h-2 bg-zinc-950 rounded-full z-20"></div>
+                    </div>
+                    <!-- Base do Notebook -->
+                    <div class="relative w-[108%] -ml-[4%] sm:w-[114%] sm:-ml-[7%] h-3 md:h-5 bg-gradient-to-b from-zinc-300 to-zinc-400 rounded-b-xl md:rounded-b-2xl shadow-[0_20px_40px_rgba(0,0,0,0.4)] flex justify-center border-t border-zinc-200">
+                        <div class="w-1/5 h-1.5 md:h-2 bg-zinc-300 rounded-b-md shadow-inner"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Quick Stats Flutuantes -->
+        <div class="mt-16 lg:mt-24 grid grid-cols-2 md:grid-cols-4 gap-5 max-w-4xl mx-auto reveal">
+            <div class="bg-white rounded-2xl p-6 shadow-glass border border-gray-100 text-center hover:border-brand-yellow/40 transition-all animate-float" style="animation-delay:0s;">
+                <div class="w-10 h-10 bg-brand-yellow/10 rounded-xl flex items-center justify-center mx-auto mb-3">
+                    <i data-lucide="cctv" class="w-5 h-5 text-brand-yellow"></i>
+                </div>
+                <div class="text-3xl font-extrabold text-gray-900">20</div>
+                <div class="text-xs text-gray-500 font-medium mt-1 uppercase tracking-wider">8 Novas + 12 Trocas</div>
+            </div>
+            <div class="bg-white rounded-2xl p-6 shadow-glass border border-gray-100 text-center hover:border-brand-yellow/40 transition-all animate-float" style="animation-delay:0.8s;">
+                <div class="w-10 h-10 bg-brand-yellow/10 rounded-xl flex items-center justify-center mx-auto mb-3">
+                    <i data-lucide="mic" class="w-5 h-5 text-brand-yellow"></i>
+                </div>
+                <div class="text-3xl font-extrabold text-gray-900">4 Pts</div>
+                <div class="text-xs text-gray-500 font-medium mt-1 uppercase tracking-wider">Áudio Integrado</div>
+            </div>
+            <div class="bg-white rounded-2xl p-6 shadow-glass border border-gray-100 text-center hover:border-brand-yellow/40 transition-all animate-float" style="animation-delay:0.4s;">
+                <div class="w-10 h-10 bg-brand-yellow/10 rounded-xl flex items-center justify-center mx-auto mb-3">
+                    <i data-lucide="maximize-2" class="w-5 h-5 text-brand-yellow"></i>
+                </div>
+                <div class="text-3xl font-extrabold text-gray-900">2.8mm</div>
+                <div class="text-xs text-gray-500 font-medium mt-1 uppercase tracking-wider">Lente Grande Angular</div>
+            </div>
+            <div class="bg-white rounded-2xl p-6 shadow-glass border border-gray-100 text-center hover:border-brand-yellow/40 transition-all animate-float" style="animation-delay:1.2s;">
+                <div class="w-10 h-10 bg-brand-yellow/10 rounded-xl flex items-center justify-center mx-auto mb-3">
+                    <i data-lucide="hard-drive" class="w-5 h-5 text-brand-yellow"></i>
+                </div>
+                <div class="text-3xl font-extrabold text-gray-900">2 TB</div>
+                <div class="text-xs text-gray-500 font-medium mt-1 uppercase tracking-wider">HD Série 3000</div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- ===================== DIAGNÓSTICO DO CENÁRIO ===================== -->
+<section id="diagnostico" class="py-28 bg-gradient-to-b from-gray-50 to-white border-y border-gray-200/60 relative">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="text-center mb-16 reveal">
+            <span class="text-brand-yellow font-bold uppercase tracking-widest text-xs">O Diagnóstico Técnico em Arujá</span>
+            <h2 class="text-3xl md:text-5xl font-bold text-gray-900 mt-3 leading-tight">O que mapeamos na visita <br class="hidden md:block">técnica da fábrica</h2>
+            <p class="text-gray-500 mt-5 max-w-3xl mx-auto text-lg leading-relaxed">
+                <strong>Tiago</strong>, é um prazer seguir como parceiros da sua operação agora na fábrica da Oceanbra! Após o levantamento detalhado em campo, desenhamos uma solução objetiva para atender às necessidades reais da planta sem desperdício de infraestrutura:
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8 reveal">
+            <!-- Card 1 -->
+            <div class="bg-white rounded-[2rem] p-8 shadow-premium border border-gray-100 relative overflow-hidden group hover:-translate-y-1 transition-transform duration-300 flex flex-col">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-red-50 rounded-full blur-3xl transition-colors"></div>
+                <div class="w-14 h-14 bg-red-50 rounded-2xl flex items-center justify-center mb-6 relative z-10">
+                    <i data-lucide="eye-off" class="w-7 h-7 text-red-500"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3 relative z-10">Expansão &amp; Pontos Cegos</h3>
+                <p class="text-gray-600 text-sm mb-6 relative z-10 leading-relaxed flex-1">
+                    <strong>O Foco:</strong> O gravador atual está com os 16 canais 100% ocupados, bloqueando qualquer expansão. Além disso, áreas críticas como estoque, fundos e corredores têm pontos cegos e câmeras antigas com lente fechada.
+                </p>
+                <div class="mt-auto p-4 bg-emerald-50 rounded-xl border border-emerald-100 relative z-10">
+                    <p class="text-xs text-emerald-800 leading-relaxed flex items-start gap-2">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0 mt-0.5"></i>
+                        <span><strong>A Solução Vision:</strong> Novo DVR Intelbras Série 3000 de 16 canais com HD 2TB + 8 câmeras novas e substituição de 12 câmeras antigas por modelos Full HD lente aberta 2.8mm, com reposicionamento estratégico (~1m) onde necessário.</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bg-white rounded-[2rem] p-8 shadow-premium border border-gray-100 relative overflow-hidden group hover:-translate-y-1 transition-transform duration-300 flex flex-col">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-orange-50 rounded-full blur-3xl transition-colors"></div>
+                <div class="w-14 h-14 bg-orange-50 rounded-2xl flex items-center justify-center mb-6 relative z-10">
+                    <i data-lucide="mic" class="w-7 h-7 text-orange-500"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3 relative z-10">Áudio em Setores-Chave</h3>
+                <p class="text-gray-600 text-sm mb-6 relative z-10 leading-relaxed flex-1">
+                    <strong>O Foco:</strong> Necessidade de captação de áudio nítido no escritório, laboratório, cozinha e sala de produção — sem o custo elevado de migrar toda a fábrica para uma rede IP nova.
+                </p>
+                <div class="mt-auto p-4 bg-emerald-50 rounded-xl border border-emerald-100 relative z-10">
+                    <p class="text-xs text-emerald-800 leading-relaxed flex items-start gap-2">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0 mt-0.5"></i>
+                        <span><strong>A Solução Vision:</strong> Tecnologia HDCVI Intelbras Série 3000 + 4 câmeras Bullet com microfone integrado. O vídeo em Full HD e o áudio viajam juntos pelo mesmo cabo, com excelente custo-benefício e confiabilidade.</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-white rounded-[2rem] p-8 shadow-premium border border-gray-100 relative overflow-hidden group hover:-translate-y-1 transition-transform duration-300 flex flex-col">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-blue-50 rounded-full blur-3xl transition-colors"></div>
+                <div class="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center mb-6 relative z-10">
+                    <i data-lucide="server" class="w-7 h-7 text-blue-500"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3 relative z-10">Aproveitamento Inteligente</h3>
+                <p class="text-gray-600 text-sm mb-6 relative z-10 leading-relaxed flex-1">
+                    <strong>O Foco:</strong> O RACK 01 de piso 19" já está organizado com prateleiras livres e a fábrica conta com eletrocalhas. Não faz sentido gastar refazendo infraestrutura que já funciona bem.
+                </p>
+                <div class="mt-auto p-4 bg-emerald-50 rounded-xl border border-emerald-100 relative z-10">
+                    <p class="text-xs text-emerald-800 leading-relaxed flex items-start gap-2">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0 mt-0.5"></i>
+                        <span><strong>A Solução Vision:</strong> Reaproveitamos integralmente o RACK 01 e as eletrocalhas, renovando apenas o cabeamento externo degradado (frente e lateral com cabo capa preta) e reforçando a alimentação 12V.</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== VITRINE TECNOLÓGICA ===================== -->
+<section id="solucao" class="py-28 bg-white border-b border-gray-200/60 relative overflow-hidden">
+    <div class="absolute inset-0 bg-dots pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 relative z-10">
+
+        <div class="text-center mb-20 reveal">
+            <span class="text-brand-yellow font-bold uppercase tracking-widest text-xs">Os Equipamentos</span>
+            <h2 class="text-3xl md:text-5xl font-bold text-gray-900 mt-3">Linha Profissional Intelbras</h2>
+            <p class="text-gray-500 mt-4 max-w-2xl mx-auto text-lg">
+                Hardware homologado de alta durabilidade, pensado para operação industrial contínua 24 horas por dia, 7 dias por semana.
+            </p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-12 reveal items-center mb-16">
+
+            <!-- COLUNA ESQUERDA: VITRINE ORGANIZADA DOS EQUIPAMENTOS -->
+            <div class="w-full flex flex-col gap-5">
+                <!-- Card Principal: DVR Série 3000 -->
+                <div class="bg-gradient-to-b from-white to-[#f8f9fa] rounded-[2rem] p-7 md:p-8 border border-gray-200/90 shadow-premium relative overflow-hidden group hover:border-brand-yellow/60 transition-all duration-300">
+                    <div class="absolute -top-12 -right-12 w-48 h-48 bg-brand-yellow/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                    <!-- Cabeçalho do Card -->
+                    <div class="flex items-center justify-between gap-3 mb-4 relative z-10">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-900 text-brand-goldLight text-[10px] font-bold uppercase tracking-widest shadow-sm">
+                            <i data-lucide="hard-drive" class="w-3 h-3"></i> Central de Gravação
+                        </span>
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-gray-400">01 Unidade</span>
+                    </div>
+
+                    <!-- Palco da Imagem -->
+                    <div class="relative flex items-center justify-center py-4 min-h-[190px] z-10">
+                        <div class="absolute w-52 h-24 bg-brand-yellow/15 rounded-full blur-2xl pointer-events-none"></div>
+                        <img
+                            src="https://res.cloudinary.com/dptcuckhf/image/upload/v1797534125/mhdx-3116-c-direita-superior_wvrzde.webp"
+                            alt="Gravador DVR Intelbras Série 3000 MHDX 3116-C"
+                            onerror="this.onerror=null; this.src='https://placehold.co/320x200/f3f4f6/b9880e?text=DVR+Intelbras+MHDX+3116-C';"
+                            class="w-full max-w-[270px] max-h-[175px] object-contain drop-shadow-[0_18px_24px_rgba(0,0,0,0.14)] relative z-10 transform group-hover:scale-105 transition-transform duration-500"
+                        >
+                    </div>
+
+                    <!-- Rodapé Técnico do Card -->
+                    <div class="mt-3 pt-4 border-t border-gray-200/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 relative z-10">
+                        <div>
+                            <h3 class="text-base font-bold text-gray-900 leading-tight">DVR Intelbras Série 3000</h3>
+                            <p class="text-xs text-gray-500 mt-0.5">MHDX 3116-C · 16 Canais Multi HD</p>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-brand-yellow/10 border border-brand-yellow/25 text-brand-goldDark text-[10px] font-bold uppercase tracking-wider w-fit">
+                            <i data-lucide="database" class="w-3 h-3"></i> HD 2TB Incluso
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Sub-grid: Câmeras Bullet (2.8mm e Áudio) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <!-- Card Câmera 2.8mm -->
+                    <div class="bg-gradient-to-b from-white to-[#f8f9fa] rounded-[1.75rem] p-6 border border-gray-200/90 shadow-glass hover:shadow-premium hover:border-brand-yellow/60 hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between relative overflow-hidden group">
+                        <div class="flex items-center justify-between mb-3 relative z-10">
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-yellow/10 text-brand-goldDark text-[10px] font-bold uppercase tracking-widest">
+                                16 Unidades
+                            </span>
+                            <i data-lucide="maximize-2" class="w-4 h-4 text-gray-400 group-hover:text-brand-yellow transition-colors"></i>
+                        </div>
+
+                        <div class="flex items-center justify-center py-3 h-36 relative z-10">
+                            <img
+                                src="https://res.cloudinary.com/dptcuckhf/image/upload/v1797534131/vhd-3220-b-full-color_-persp-esq-1_n1mxnm.webp"
+                                alt="Câmera Bullet Full HD Lente 2.8mm Intelbras"
+                                onerror="this.onerror=null; this.src='https://placehold.co/160x160/f3f4f6/b9880e?text=Bullet+2.8mm';"
+                                class="max-h-32 w-auto object-contain drop-shadow-[0_12px_18px_rgba(0,0,0,0.12)] transform group-hover:scale-105 transition-transform duration-500"
+                            >
+                        </div>
+
+                        <div class="mt-3 pt-3.5 border-t border-gray-200/70 text-center relative z-10">
+                            <h4 class="text-sm font-bold text-gray-900">Bullet Full HD 2.8mm</h4>
+                            <p class="text-[11px] text-gray-500 mt-0.5">Lente Grande Angular · 1080p</p>
+                        </div>
+                    </div>
+
+                    <!-- Card Câmera com Áudio -->
+                    <div class="bg-gradient-to-b from-white to-[#f8f9fa] rounded-[1.75rem] p-6 border border-gray-200/90 shadow-glass hover:shadow-premium hover:border-brand-yellow/60 hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between relative overflow-hidden group">
+                        <div class="flex items-center justify-between mb-3 relative z-10">
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-yellow/10 text-brand-goldDark text-[10px] font-bold uppercase tracking-widest">
+                                04 Unidades
+                            </span>
+                            <i data-lucide="mic" class="w-4 h-4 text-gray-400 group-hover:text-brand-yellow transition-colors"></i>
+                        </div>
+
+                        <div class="flex items-center justify-center py-3 h-36 relative z-10">
+                            <img
+                                src="https://res.cloudinary.com/dptcuckhf/image/upload/v1797534125/vhl_1220_b-persp_esq_eqhp9p.webp"
+                                alt="Câmera Bullet Full HD com Microfone Integrado Intelbras"
+                                onerror="this.onerror=null; this.src='https://placehold.co/160x160/f3f4f6/b9880e?text=Bullet+c/+Audio';"
+                                class="max-h-32 w-auto object-contain drop-shadow-[0_12px_18px_rgba(0,0,0,0.12)] transform group-hover:scale-105 transition-transform duration-500"
+                            >
+                        </div>
+
+                        <div class="mt-3 pt-3.5 border-t border-gray-200/70 text-center relative z-10">
+                            <h4 class="text-sm font-bold text-gray-900">Bullet Full HD c/ Áudio</h4>
+                            <p class="text-[11px] text-gray-500 mt-0.5">Microfone Integrado · HDCVI</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COLUNA DIREITA: CARDS DE BENEFÍCIOS -->
+            <div class="space-y-5">
+
+                <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-glass flex items-start gap-5 relative overflow-hidden group hover:shadow-premium-card hover:border-brand-yellow/30 transition-all">
+                    <div class="w-12 h-12 shrink-0 bg-brand-yellow/10 rounded-xl flex items-center justify-center border border-brand-yellow/20">
+                        <i data-lucide="hard-drive" class="w-5 h-5 text-brand-goldDark"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-900 text-base mb-1">DVR Intelbras Série 3000 + HD 2TB</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">
+                            Gravador Multi HD linha corporativa (MHDX 3116-C) equipado com <strong>HD de 2TB específico para CFTV 24/7</strong>. Garante gravação estável, compressão inteligente e acesso rápido pelo aplicativo no celular ou PC.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-glass flex items-start gap-5 relative overflow-hidden group hover:shadow-premium-card hover:border-brand-yellow/30 transition-all">
+                    <div class="w-12 h-12 shrink-0 bg-brand-yellow/10 rounded-xl flex items-center justify-center border border-brand-yellow/20">
+                        <i data-lucide="maximize-2" class="w-5 h-5 text-brand-goldDark"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-900 text-base mb-1">16 Câmeras Bullet Full HD 2.8mm</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">
+                            Lente grande angular de 2.8mm que amplia drasticamente o campo de visão em comparação às câmeras antigas. Ideal para cobrir corredores, estoque, produção e áreas externas com nitidez Full HD 1080p.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-glass flex items-start gap-5 relative overflow-hidden group hover:shadow-premium-card hover:border-brand-yellow/30 transition-all">
+                    <div class="w-12 h-12 shrink-0 bg-brand-yellow/10 rounded-xl flex items-center justify-center border border-brand-yellow/20">
+                        <i data-lucide="mic" class="w-5 h-5 text-brand-goldDark"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-900 text-base mb-1">4 Câmeras com Microfone Integrado</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">
+                            Captação de áudio ambiente sincronizada diretamente na gravação para <strong>Escritório, Laboratório, Cozinha e Sala de Produção</strong>, transmitindo áudio e vídeo pelo mesmo cabo sem adaptações frágeis.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-glass flex items-start gap-5 relative overflow-hidden group hover:shadow-premium-card hover:border-brand-yellow/30 transition-all">
+                    <div class="w-12 h-12 shrink-0 bg-brand-yellow/10 rounded-xl flex items-center justify-center border border-brand-yellow/20">
+                        <i data-lucide="cable" class="w-5 h-5 text-brand-goldDark"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-900 text-base mb-1">Infraestrutura &amp; Proteção Profissional</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">
+                            Cerca de <strong>560m de cabo Cat5e capa preta</strong> resistente a intempéries (renovação da frente, lateral e novos pontos), caixas de passagem <strong>VBOX</strong> para proteger conexões, baluns, conectores P4 e reforço de fonte 12V.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ===================== MAPA DE COBERTURA POR AMBIENTE ===================== -->
+<section id="cobertura" class="py-24 bg-[#f8f9fa] border-y border-gray-200/60">
+    <div class="max-w-6xl mx-auto px-4">
+        <div class="text-center mb-14 reveal">
+            <span class="text-brand-yellow font-bold uppercase tracking-widest text-xs">Engenharia de Campo</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-3">Mapa de Cobertura — 20 Pontos</h2>
+            <p class="text-gray-500 mt-4 max-w-2xl mx-auto">
+                Distribuição planejada na visita técnica (8 câmeras novas + 12 substituições com reposicionamento) para cobrir 100% da planta.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 reveal">
+            <!-- Grupo 1: Pontos com Áudio -->
+            <div class="bg-white rounded-2xl p-7 border border-gray-200/80 shadow-glass flex flex-col">
+                <div class="flex items-center justify-between mb-5">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-yellow/10 text-brand-goldDark text-[10px] font-bold uppercase tracking-widest">
+                        <i data-lucide="mic" class="w-3.5 h-3.5"></i> Vídeo + Áudio
+                    </span>
+                    <span class="text-xs font-extrabold text-gray-400">04 PONTOS</span>
+                </div>
+                <ul class="space-y-3 text-sm text-gray-700 flex-1">
+                    <li class="flex items-start gap-2.5">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-yellow shrink-0 mt-0.5"></i>
+                        <span><strong>Escritório:</strong> Câmera com áudio (troca)</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-yellow shrink-0 mt-0.5"></i>
+                        <span><strong>Laboratório:</strong> Câmera com áudio (troca)</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-yellow shrink-0 mt-0.5"></i>
+                        <span><strong>Cozinha:</strong> Câmera nova com áudio</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-yellow shrink-0 mt-0.5"></i>
+                        <span><strong>Sala de Produção:</strong> Câmera nova com áudio</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Grupo 2: Operação, Produção e Estoque -->
+            <div class="bg-white rounded-2xl p-7 border border-gray-200/80 shadow-glass flex flex-col">
+                <div class="flex items-center justify-between mb-5">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900 text-white text-[10px] font-bold uppercase tracking-widest">
+                        <i data-lucide="factory" class="w-3.5 h-3.5 text-brand-yellow"></i> Produção &amp; Estoque
+                    </span>
+                    <span class="text-xs font-extrabold text-gray-400">LENTE 2.8MM</span>
+                </div>
+                <ul class="space-y-3 text-sm text-gray-700 flex-1">
+                    <li class="flex items-start gap-2.5">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-yellow shrink-0 mt-0.5"></i>
+                        <span><strong>Produção:</strong> Câmeras lente aberta 2.8mm + substituição de pontos antigos para ampliar ângulo</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-yellow shrink-0 mt-0.5"></i>
+                        <span><strong>Estoque (2 portas):</strong> Cobertura nova com lentes grande angulares 2.8mm</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-yellow shrink-0 mt-0.5"></i>
+                        <span><strong>Balança e Corredores:</strong> Monitoramento estratégico com lente aberta</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Grupo 3: Perímetro e Acessos Externos -->
+            <div class="bg-white rounded-2xl p-7 border border-gray-200/80 shadow-glass flex flex-col">
+                <div class="flex items-center justify-between mb-5">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold uppercase tracking-widest">
+                        <i data-lucide="shield" class="w-3.5 h-3.5"></i> Perímetro &amp; Cabos
+                    </span>
+                    <span class="text-xs font-extrabold text-gray-400">EXTERNO</span>
+                </div>
+                <ul class="space-y-3 text-sm text-gray-700 flex-1">
+                    <li class="flex items-start gap-2.5">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-yellow shrink-0 mt-0.5"></i>
+                        <span><strong>Frente:</strong> Troca completa do cabeamento (capa preta) + instalação de câmera nova</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-yellow shrink-0 mt-0.5"></i>
+                        <span><strong>Lateral:</strong> Renovação do cabo degradado + câmera Full HD</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-yellow shrink-0 mt-0.5"></i>
+                        <span><strong>Corredor Fundos &amp; Fundos:</strong> Câmeras novas lente 2.8mm eliminando zonas cegas</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== A VISION (POR QUE CONTRATAR) ===================== -->
+<section id="empresa" class="py-24 bg-white relative border-b border-gray-100">
+    <div class="max-w-6xl mx-auto px-4">
+        <div class="text-center mb-16 reveal">
+            <span class="text-brand-yellow font-bold uppercase tracking-widest text-xs">Padrão Ouro Vision</span>
+            <h2 class="text-3xl font-bold text-gray-900 mt-2 mb-4">A Parceria que Você Já Conhece</h2>
+            <p class="text-gray-500 max-w-2xl mx-auto text-lg">
+                Você já conhece a nossa entrega no seu projeto residencial no Morumbi. Trazemos o mesmo rigor técnico e acabamento para a operação industrial da Oceanbra.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8 reveal">
+            <!-- Card 1 -->
+            <div class="p-8 bg-[#f8f9fa] rounded-2xl border border-gray-100 shadow-sm hover:shadow-lg transition-all group">
+                <div class="w-14 h-14 bg-brand-black text-white rounded-xl flex items-center justify-center mb-6 group-hover:bg-brand-yellow group-hover:text-brand-black transition-colors">
+                    <i data-lucide="wrench" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-4">Execução Técnica Segura</h3>
+                <p class="text-gray-600 text-sm leading-relaxed">
+                    Cuidado real em cada detalhe: nas áreas com forro modular de isopor, fazemos a ancoragem sempre nos perfis metálicos (nunca direto na placa) e passamos os cabos de forma organizada pelas eletrocalhas existentes.
+                </p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="p-8 bg-[#f8f9fa] rounded-2xl border border-gray-100 shadow-sm hover:shadow-lg transition-all group">
+                <div class="w-14 h-14 bg-brand-black text-white rounded-xl flex items-center justify-center mb-6 group-hover:bg-brand-yellow group-hover:text-brand-black transition-colors">
+                    <i data-lucide="smartphone" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-4">Entrega Pronta para Uso</h3>
+                <p class="text-gray-600 text-sm leading-relaxed">
+                    Não entregamos caixas pela metade. Organizamos a instalação no RACK 01, ajustamos o ângulo fino de todas as 20 câmeras com a sua aprovação e deixamos o acesso remoto configurado no celular e computadores.
+                </p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="p-8 bg-[#f8f9fa] rounded-2xl border border-gray-100 shadow-sm hover:shadow-lg transition-all group">
+                <div class="w-14 h-14 bg-brand-black text-white rounded-xl flex items-center justify-center mb-6 group-hover:bg-brand-yellow group-hover:text-brand-black transition-colors">
+                    <i data-lucide="shield-check" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-4">Garantia Unificada de 1 Ano</h3>
+                <p class="text-gray-600 text-sm leading-relaxed">
+                    No modelo Chave na Mão, o risco técnico é 100% nosso. Equipamentos, conectores e mão de obra sob um único responsável: se algo falhar, a Vision resolve sem jogo de empurra entre loja e instalador.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== PROPOSTA COMERCIAL (INVESTIMENTO) ===================== -->
+<!-- NOTA INTERNA (Comentário): Valores configurados para o Cenário 1 (DVR 16ch: PIX R$ 13.100,00 | 12x R$ 1.309,89).
+     Caso o Elton confirme necessidade do DVR 32ch (Cenário 2), altere os números abaixo para:
+     PIX: R$ 15.180,00 (Sinal R$ 7.590,00 + Final R$ 7.590,00) | Cartão: 12x de R$ 1.517,87 (Total R$ 18.214,48) -->
+<section id="investimento" class="py-28 bg-white relative overflow-hidden">
+    <div class="absolute inset-0 bg-dots pointer-events-none z-0"></div>
+    <div class="max-w-5xl mx-auto px-4 relative z-10">
+
+        <div class="text-center mb-12 reveal">
+            <span class="text-brand-yellow font-bold uppercase tracking-widest text-xs">Pacote Chave na Mão (Turnkey)</span>
+            <h2 class="text-3xl md:text-5xl font-bold text-gray-900 mt-3">O Investimento na sua Fábrica</h2>
+            <p class="text-gray-500 mt-4 max-w-xl mx-auto text-lg leading-relaxed">
+                Solução completa — todos os equipamentos Intelbras, infraestrutura, instalação profissional e garantia unificada de 1 ano em um único pacote.
+            </p>
+        </div>
+
+        <!-- TOGGLE DE PAGAMENTO (PIX vs CARTÃO) -->
+        <div class="flex justify-center mb-12 reveal">
+            <div class="bg-gray-100 p-1.5 rounded-full inline-flex border border-gray-200 shadow-inner">
+                <button type="button" id="btn-pix" onclick="togglePayment(true)" class="px-6 py-2.5 rounded-full text-sm font-bold bg-brand-yellow text-black shadow-md transition-all cursor-pointer">
+                    À Vista (PIX)
+                </button>
+                <button type="button" id="btn-card" onclick="togglePayment(false)" class="px-6 py-2.5 rounded-full text-sm font-bold bg-transparent text-gray-500 hover:text-gray-700 transition-all cursor-pointer">
+                    Parcelado (Cartão)
+                </button>
+            </div>
+        </div>
+
+        <div class="grid lg:grid-cols-1 gap-8 reveal items-stretch">
+
+            <div class="premium-border-glow group relative z-20">
+                <div class="premium-border-inner flex flex-col lg:flex-row relative overflow-hidden bg-white">
+                    <div class="absolute top-0 left-0 w-64 h-64 bg-brand-yellow/5 rounded-full blur-[80px] pointer-events-none"></div>
+
+                    <!-- Lado Esquerdo: Escopo -->
+                    <div class="w-full lg:w-7/12 p-8 md:p-12 relative z-10 border-b lg:border-b-0 lg:border-r border-gray-100">
+                        <div class="mb-6">
+                            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black text-brand-yellow text-[10px] font-bold uppercase tracking-widest mb-4 shadow-md">
+                                ⭐ Escopo Corporativo Chave na Mão
+                            </span>
+                            <h3 class="text-3xl font-bold text-gray-900">Expansão &amp; Modernização CFTV</h3>
+                            <p class="text-sm text-gray-500 mt-2 font-medium">20 câmeras Full HD Intelbras, gravação Série 3000, áudio integrado, cabeamento externo e garantia total.</p>
+                        </div>
+
+                        <ul class="space-y-3.5 mb-2">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-yellow shrink-0 mt-0.5"></i>
+                                <span class="text-sm text-gray-700"><strong>16× Câmeras Bullet Full HD Intelbras</strong> com lente grande angular 2.8mm (8 novos pontos + substituições).</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-yellow shrink-0 mt-0.5"></i>
+                                <span class="text-sm text-gray-700"><strong>4× Câmeras Bullet Full HD com Microfone Integrado</strong> (Escritório, Laboratório, Cozinha e Sala de Produção).</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-yellow shrink-0 mt-0.5"></i>
+                                <span class="text-sm text-gray-700"><strong>1× DVR Intelbras Série 3000 (16 Canais)</strong> com <strong>HD 2TB</strong> específico para gravação contínua 24/7.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-yellow shrink-0 mt-0.5"></i>
+                                <span class="text-sm text-gray-700"><strong>Infraestrutura Completa:</strong> ~560m de cabo Cat5e capa preta (pontos novos + troca da frente e lateral), 10 caixas VBOX, baluns, conectores P4 e fonte 12V de reforço.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-yellow shrink-0 mt-0.5"></i>
+                                <span class="text-sm text-gray-700"><strong>Instalação, Reposicionamento &amp; Garantia de 1 Ano:</strong> Fixação técnica, aproveitamento do RACK 01 e eletrocalhas, configuração no app e garantia unificada Vision.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Lado Direito: Preço Dinâmico -->
+                    <div class="w-full lg:w-5/12 bg-[#f8f9fa] p-8 md:p-12 flex flex-col items-center justify-center text-center relative z-10 min-h-[340px]">
+                        <p class="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-4" id="label-price">Investimento Total</p>
+
+                        <!-- Bloco PIX (Padrão) -->
+                        <div id="price-pix-block" class="flex flex-col items-center justify-center w-full transition-opacity duration-300">
+                            <div class="flex items-baseline justify-center gap-1.5 mb-2">
+                                <span class="text-2xl font-bold text-gray-400">R$</span>
+                                <span class="text-5xl md:text-6xl font-extrabold text-[#111827] tracking-tighter leading-none">13.100<span class="text-3xl text-gray-400">,00</span></span>
+                            </div>
+                            <div class="inline-flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 text-emerald-700 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest mt-2">
+                                <i data-lucide="zap" class="w-3 h-3"></i> Pagamento à vista (PIX)
+                            </div>
+
+                            <!-- Breakdown do PIX -->
+                            <div class="w-full mt-6 space-y-2.5">
+                                <div class="bg-white border border-gray-200 rounded-xl p-3 shadow-sm relative overflow-hidden text-center">
+                                    <div class="absolute top-0 left-0 w-1.5 h-full bg-emerald-400"></div>
+                                    <div class="pl-2">
+                                        <span class="text-[10px] font-bold uppercase tracking-widest text-gray-500 block mb-0.5">Sinal (50% na Aprovação)</span>
+                                        <span class="font-bold text-gray-900 text-sm">R$ 6.550,00</span>
+                                    </div>
+                                </div>
+                                <div class="bg-white border border-gray-200 rounded-xl p-3 shadow-sm relative overflow-hidden text-center">
+                                    <div class="absolute top-0 left-0 w-1.5 h-full bg-brand-yellow"></div>
+                                    <div class="pl-2">
+                                        <span class="text-[10px] font-bold uppercase tracking-widest text-gray-500 block mb-0.5">Finalização (50% Pós-Entrega)</span>
+                                        <span class="font-bold text-gray-900 text-sm">R$ 6.550,00</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bloco CARTÃO (Oculto inicialmente) -->
+                        <div id="price-card-block" class="hidden flex-col items-center justify-center w-full transition-opacity duration-300">
+                            <span class="text-sm font-bold text-gray-400 mb-1">Pague parcelado em</span>
+                            <div class="flex items-baseline justify-center gap-1.5 mb-4">
+                                <span class="text-2xl md:text-3xl font-bold text-[#111827]">12x de R$</span>
+                                <span class="text-4xl md:text-5xl font-extrabold text-[#111827] tracking-tighter leading-none">1.309<span class="text-2xl md:text-3xl text-gray-400">,89</span></span>
+                            </div>
+                            <div class="inline-flex items-center gap-1.5 bg-blue-50 border border-blue-200 text-blue-700 px-3 py-1.5 rounded-full w-fit shadow-sm mt-1">
+                                <i data-lucide="credit-card" class="w-4 h-4"></i>
+                                <span class="text-[10px] font-bold uppercase tracking-widest">Cartão de Crédito</span>
+                            </div>
+                            <p class="text-xs text-gray-400 font-medium mt-4">Valor total parcelado: R$ 15.718,69</p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section id="faq" class="py-24 bg-[#f8f9fa] border-t border-gray-200/60">
+    <div class="max-w-3xl mx-auto px-4">
+        <div class="text-center mb-14 reveal">
+            <span class="text-brand-yellow font-bold uppercase tracking-widest text-xs">Dúvidas Frequentes</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-3">Perguntas &amp; Respostas</h2>
+        </div>
+
+        <div class="space-y-4 reveal" id="accordion">
+
+            <div class="accordion-item bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden transition-all hover:border-brand-yellow/50">
+                <button type="button" onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-6 text-left font-bold text-gray-900 focus:outline-none cursor-pointer">
+                    <span>Por que não precisamos trocar o rack ou refazer as eletrocalhas?</span>
+                    <i data-lucide="chevron-down" class="w-5 h-5 text-brand-yellow acc-arrow shrink-0 ml-4"></i>
+                </button>
+                <div class="accordion-content">
+                    <p class="px-6 pb-6 text-gray-600 text-sm leading-relaxed">Na visita técnica constatamos que o RACK 01 de piso 19" está bem organizado e possui prateleiras livres, e a fábrica já dispõe de eletrocalhas funcionais. Nosso compromisso é otimizar o seu investimento: aproveitamos 100% dessa base e alocamos infraestrutura nova apenas onde realmente precisa.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden transition-all hover:border-brand-yellow/50">
+                <button type="button" onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-6 text-left font-bold text-gray-900 focus:outline-none cursor-pointer">
+                    <span>Como funciona o áudio nas 4 câmeras sem precisar migrar para sistema IP?</span>
+                    <i data-lucide="chevron-down" class="w-5 h-5 text-brand-yellow acc-arrow shrink-0 ml-4"></i>
+                </button>
+                <div class="accordion-content">
+                    <p class="px-6 pb-6 text-gray-600 text-sm leading-relaxed">A linha Intelbras Série 3000 com tecnologia HDCVI permite que o sinal de vídeo Full HD e o áudio do microfone embutido trafeguem simultaneamente pelo mesmo cabo. Isso entrega captação de som limpa no escritório, laboratório, cozinha e sala de produção com investimento muito menor que uma migração IP completa.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden transition-all hover:border-brand-yellow/50">
+                <button type="button" onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-6 text-left font-bold text-gray-900 focus:outline-none cursor-pointer">
+                    <span>Por que o modelo Chave na Mão (equipamentos + instalação) é mais seguro?</span>
+                    <i data-lucide="chevron-down" class="w-5 h-5 text-brand-yellow acc-arrow shrink-0 ml-4"></i>
+                </button>
+                <div class="accordion-content">
+                    <p class="px-6 pb-6 text-gray-600 text-sm leading-relaxed">Quando os equipamentos e a engenharia são fornecidos juntos pela Vision, você conta com compatibilidade garantida entre DVR, câmeras, baluns e fontes, além da nossa <strong>Garantia Unificada de 1 Ano</strong>. Se houver qualquer falha de hardware ou conexão, nós assumimos a visita e a solução completa sem custos extras ou jogo de empurra.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden transition-all hover:border-brand-yellow/50">
+                <button type="button" onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-6 text-left font-bold text-gray-900 focus:outline-none cursor-pointer">
+                    <span>Como será feita a fixação nas áreas com forro modular de isopor?</span>
+                    <i data-lucide="chevron-down" class="w-5 h-5 text-brand-yellow acc-arrow shrink-0 ml-4"></i>
+                </button>
+                <div class="accordion-content">
+                    <p class="px-6 pb-6 text-gray-600 text-sm leading-relaxed">Nossa equipe segue um protocolo rígido de instalação: nunca fixamos câmeras ou caixas diretamente na placa de isopor. Todas as ancoragens são feitas nos perfis metálicos estruturais do forro, garantindo firmeza definitiva e zero risco de desprendimento ou danos ao teto.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden transition-all hover:border-brand-yellow/50">
+                <button type="button" onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-6 text-left font-bold text-gray-900 focus:outline-none cursor-pointer">
+                    <span>O cabeamento novo na frente e lateral aguenta sol e chuva?</span>
+                    <i data-lucide="chevron-down" class="w-5 h-5 text-brand-yellow acc-arrow shrink-0 ml-4"></i>
+                </button>
+                <div class="accordion-content">
+                    <p class="px-6 pb-6 text-gray-600 text-sm leading-relaxed">Sim. Utilizamos cabo Cat5e com capa preta dupla proteção (próprio para uso externo e resistente a raios UV) somado às caixas de passagem VBOX 1100, que protegem os conectores contra umidade, poeira industrial e oxidação.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden transition-all hover:border-brand-yellow/50">
+                <button type="button" onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-6 text-left font-bold text-gray-900 focus:outline-none cursor-pointer">
+                    <span>Consigo acompanhar todas as câmeras e o áudio pelo celular?</span>
+                    <i data-lucide="chevron-down" class="w-5 h-5 text-brand-yellow acc-arrow shrink-0 ml-4"></i>
+                </button>
+                <div class="accordion-content">
+                    <p class="px-6 pb-6 text-gray-600 text-sm leading-relaxed">Sim! Deixamos o aplicativo oficial Intelbras (iSIC Lite) configurado no seu celular e no computador, permitindo visualizar todas as câmeras ao vivo, ouvir o áudio dos 4 pontos estratégicos e consultar gravações arquivadas no HD de 2TB de qualquer lugar.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ===================== CTA FINAL ===================== -->
+<section class="py-28 bg-[#09090b] relative overflow-hidden">
+    <div class="bg-grid absolute inset-0 opacity-10 pointer-events-none z-0"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-yellow/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+    <div class="max-w-4xl mx-auto px-4 text-center relative z-10 reveal">
+        <span class="text-brand-yellow font-bold uppercase tracking-widest text-xs mb-4 block">Decisão Executiva</span>
+        <h2 class="text-3xl md:text-5xl font-extrabold text-white leading-tight mb-6">
+            Pronto para blindar a operação da <span class="text-gold-shine">Oceanbra em Arujá?</span>
+        </h2>
+        <p class="text-zinc-400 text-lg mb-10 leading-relaxed max-w-2xl mx-auto">
+            Tiago, nossa equipe técnica já conhece cada detalhe da planta e está pronta para agendar a execução com rapidez e acabamento padrão Vision.
+        </p>
+
+        <a
+            href="https://wa.me/551159950096?text=Ol%C3%A1%20Vision%2C%20sou%20o%20Tiago%20da%20Oceanbra.%20Analisei%20a%20proposta%20de%20CFTV%20da%20f%C3%A1brica%20de%20Aruj%C3%A1%20e%20gostaria%20de%20aprovar%20e%20programar%20a%20execu%C3%A7%C3%A3o."
+            target="_blank"
+            rel="noopener noreferrer"
+            onclick="if(window.clarity) window.clarity('event', 'Clique_WhatsApp_Principal_Oceanbra');"
+            class="inline-flex items-center gap-3 bg-brand-yellow hover:bg-brand-goldLight text-brand-black font-bold px-8 md:px-10 py-5 rounded-full transition-all shadow-glow-md text-xs md:text-sm uppercase tracking-widest transform hover:scale-[1.03]"
+        >
+            <i data-lucide="check-circle" class="w-5 h-5 shrink-0"></i>
+            <span>Aprovar Projeto e Agendar Execução</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 ml-1 shrink-0"></i>
+        </a>
+    </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="bg-black py-16 text-center border-t border-zinc-900 group">
+    <div class="max-w-4xl mx-auto px-4">
+
+        <div class="flex flex-col items-center justify-center leading-none opacity-40 group-hover:opacity-100 transition-opacity duration-500 cursor-default mb-10">
+            <div class="flex flex-col items-center">
+                <div class="relative flex items-baseline leading-none">
+                    <span class="font-logo font-bold text-[3.5rem] text-white lowercase tracking-[-0.05em] leading-none">vısıon</span>
+                    <span class="absolute -right-3.5 top-2.5 text-[0.75rem] text-brand-yellow font-bold">®</span>
+                </div>
+                <span class="font-tech text-[0.75rem] font-bold text-zinc-500 lowercase -mt-3 ml-1.5 text-center w-full" style="letter-spacing: 0.53em;">business</span>
+            </div>
+        </div>
+
+        <div class="text-zinc-500 text-xs md:text-sm leading-relaxed space-y-1 mb-8 opacity-60">
+            <p><strong>Oceanbra (A/C Tiago Nascimento)</strong> | Av. Takara Belmont, 410 — Arujá, SP (CEP 07411-710)</p>
+            <p>Proposta Executiva #VB-2026-1217 | Emitida em Dezembro de 2026 | compras@oceanbra.com.br</p>
+        </div>
+
+        <div class="inline-flex items-center justify-center gap-2 border border-zinc-800 bg-zinc-900/50 px-5 py-2.5 rounded-full mb-6 shadow-sm">
+            <i data-lucide="lock" class="w-3.5 h-3.5 text-brand-yellow"></i>
+            <span class="text-[10px] md:text-xs text-zinc-400 uppercase tracking-widest font-bold">Documento confidencial corporativo</span>
+        </div>
+
+        <p class="text-[10px] text-zinc-700 uppercase tracking-widest font-bold mt-6">Engenharia de Segurança Corporativa</p>
+    </div>
+</footer>
+
+<!-- WHATSAPP CTA FLUTUANTE -->
+<div id="cta-float" class="fixed bottom-6 right-6 z-40 hidden md:block opacity-0 translate-y-4 pointer-events-none transition-all duration-300">
+    <a
+        href="https://wa.me/551159950096?text=Ol%C3%A1%20Vision%2C%20sou%20o%20Tiago%20da%20Oceanbra.%20Analisei%20a%20proposta%20de%20CFTV%20da%20f%C3%A1brica%20de%20Aruj%C3%A1%20e%20gostaria%20de%20aprovar%20e%20programar%20a%20execu%C3%A7%C3%A3o."
+        target="_blank"
+        rel="noopener noreferrer"
+        onclick="if(window.clarity) window.clarity('event', 'Clique_WhatsApp_Flutuante_Oceanbra');"
+        class="flex items-center gap-3 bg-brand-yellow hover:bg-brand-goldLight text-black font-bold px-6 py-4 rounded-full shadow-glow-md hover:shadow-glow transition-all group"
+    >
+        <i data-lucide="calendar-check" class="w-5 h-5"></i>
+        <span class="text-sm tracking-wide uppercase">Aprovar Projeto</span>
+        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+    </a>
+</div>
+
+<!-- ===================== SCRIPTS ===================== -->
+<script>
+    // Inicializa os ícones Lucide
+    lucide.createIcons();
+
+    // Flag para evitar múltiplos envios simultâneos de desbloqueio
+    let isUnlocked = false;
+
+    // LÓGICA DO TOGGLE DE PAGAMENTO (PIX VS CARTÃO)
+    let isPix = true;
+    function togglePayment(toPix) {
+        if (isPix === toPix) return;
+        isPix = toPix;
+
+        const btnPix = document.getElementById('btn-pix');
+        const btnCard = document.getElementById('btn-card');
+        const pixBlock = document.getElementById('price-pix-block');
+        const cardBlock = document.getElementById('price-card-block');
+
+        pixBlock.classList.add('opacity-0');
+        cardBlock.classList.add('opacity-0');
+
+        setTimeout(() => {
+            if (isPix) {
+                btnPix.classList.add('bg-brand-yellow', 'text-black', 'shadow-md');
+                btnPix.classList.remove('bg-transparent', 'text-gray-500', 'hover:text-gray-700');
+                btnCard.classList.remove('bg-brand-yellow', 'text-black', 'shadow-md');
+                btnCard.classList.add('bg-transparent', 'text-gray-500', 'hover:text-gray-700');
+
+                pixBlock.classList.remove('hidden');
+                pixBlock.classList.add('flex');
+                cardBlock.classList.add('hidden');
+                cardBlock.classList.remove('flex');
+            } else {
+                btnCard.classList.add('bg-brand-yellow', 'text-black', 'shadow-md');
+                btnCard.classList.remove('bg-transparent', 'text-gray-500', 'hover:text-gray-700');
+                btnPix.classList.remove('bg-brand-yellow', 'text-black', 'shadow-md');
+                btnPix.classList.add('bg-transparent', 'text-gray-500', 'hover:text-gray-700');
+
+                pixBlock.classList.add('hidden');
+                pixBlock.classList.remove('flex');
+                cardBlock.classList.remove('hidden');
+                cardBlock.classList.add('flex');
+            }
+
+            requestAnimationFrame(() => {
+                pixBlock.classList.remove('opacity-0');
+                cardBlock.classList.remove('opacity-0');
+            });
+        }, 250);
+
+        if (window.clarity) {
+            window.clarity("event", isPix ? "Oceanbra_Selecionou_PIX" : "Oceanbra_Selecionou_Cartao");
+        }
+    }
+
+    // LOCK SCREEN + VALIDAÇÃO DE SENHA + NOTIFICAÇÃO
+    function checkPassword() {
+        if (isUnlocked) return;
+
+        const inputEl = document.getElementById('password-input');
+        const input = inputEl.value.trim();
+        const errorMsg = document.getElementById('error-msg');
+        const validPasswords = ['OCEANBRA2026', 'TIAGO2026', 'VISION'];
+
+        if (validPasswords.includes(input.toUpperCase())) {
+            isUnlocked = true;
+            const lockScreen = document.getElementById('lock-screen');
+            lockScreen.style.opacity = '0';
+
+            const video = document.getElementById("vision-video");
+            if (video && video.paused) {
+                video.muted = true;
+                video.play().catch(() => {});
+            }
+
+            // Tracking Clarity
+            if (window.clarity) {
+                window.clarity("consent");
+                window.clarity("identify", "tiago-oceanbra", undefined, undefined, "Tiago Nascimento (Oceanbra Arujá)");
+                window.clarity("set", "Proposta", "Projeto_CFTV_Oceanbra_Aruja");
+                window.clarity("event", "Proposta_Desbloqueada_Oceanbra");
+            }
+
+            // Envio silencioso do alerta de acesso
+            fetch('https://api.staticforms.dev/submit', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    accessKey: "sf_077ej49gjha153gk3m6ceecf",
+                    subject: "🚨 ALERTA: Proposta Acessada (Tiago - Oceanbra Arujá)",
+                    name: "Sistema Vision",
+                    email: "diretoria@visionsp.com.br",
+                    message: `O cliente Tiago Nascimento (Oceanbra) abriu a proposta de CFTV da fábrica de Arujá (R$ 13.100)!\n\n👤 Cliente: Tiago Nascimento (Oceanbra - Arujá/SP)\n🔑 Senha Utilizada: ${input}\n🕒 Horário: ${new Date().toLocaleString('pt-BR')}`
+                })
+            }).catch(() => {});
+
+            setTimeout(() => {
+                lockScreen.style.display = 'none';
+                document.body.classList.remove('overflow-hidden', 'h-screen');
+                document.body.classList.add('overflow-x-hidden');
+            }, 700);
+        } else {
+            errorMsg.classList.remove('hidden');
+            inputEl.style.borderColor = 'rgba(239,68,68,0.6)';
+            inputEl.classList.remove('animate-shake');
+            void inputEl.offsetWidth;
+            inputEl.classList.add('animate-shake');
+
+            setTimeout(() => {
+                errorMsg.classList.add('hidden');
+                inputEl.style.borderColor = '';
+            }, 3000);
+        }
+    }
+
+    // Listener único para tecla Enter
+    const passwordInput = document.getElementById('password-input');
+    if (passwordInput) {
+        passwordInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                checkPassword();
+            }
+        });
+    }
+
+    // REVEAL ON SCROLL
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // ACCORDION FAQ
+    function toggleAccordion(btn) {
+        const item = btn.parentElement;
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+    }
+
+    // NAVBAR E CTA FLUTUANTE NO SCROLL
+    window.addEventListener('scroll', () => {
+        const navbar = document.getElementById('navbar');
+        const ctaFloat = document.getElementById('cta-float');
+
+        if (window.scrollY > 50) {
+            navbar.classList.add('shadow-md');
+        } else {
+            navbar.classList.remove('shadow-md');
+        }
+
+        if (window.scrollY > 400) {
+            ctaFloat.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+            ctaFloat.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+        } else {
+            ctaFloat.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+            ctaFloat.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+        }
+    }, { passive: true });
+
+    // CONTROLE DE ÁUDIO E PLAY/PAUSE DO VÍDEO DO HERO
+    document.addEventListener("DOMContentLoaded", function() {
+        const videoHero = document.getElementById("vision-video");
+        const overlayHero = document.getElementById("unmute-overlay");
+
+        if (videoHero && overlayHero) {
+            overlayHero.addEventListener("click", function(e) {
+                e.stopPropagation();
+                videoHero.muted = false;
+                videoHero.loop = false;
+                videoHero.currentTime = 0;
+                videoHero.classList.remove("opacity-90");
+                videoHero.classList.add("opacity-100");
+                videoHero.play().catch(() => {});
+
+                overlayHero.style.opacity = "0";
+                setTimeout(() => { overlayHero.style.display = "none"; }, 500);
+
+                if (window.clarity) {
+                    window.clarity("event", "Video_Assistido_Oceanbra");
+                }
+            });
+
+            videoHero.addEventListener("click", function() {
+                if (overlayHero.style.display === "none") {
+                    if (videoHero.paused) {
+                        videoHero.play().catch(() => {});
+                    } else {
+                        videoHero.pause();
+                    }
+                }
+            });
+        }
+    });
+</script>
+</body>
+</html>
