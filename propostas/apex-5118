@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth overflow-x-hidden" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto Executivo de Acesso | Apex Supply – Vision</title>
+    <meta name="description" content="Projeto Executivo de Controle de Acesso Facial para Apex Supply – Vision Tecnologia">
+    <meta name="theme-color" content="#b9880e">
+    <meta name="robots" content="noindex, nofollow">
+
+    <!-- Fontes & Ícones -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700;800&family=Quicksand:wght@500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KTGEL92B0F"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-KTGEL92B0F');
+    </script>
+
+    <!-- Microsoft Clarity -->
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "vifq10es5o");
+    </script>
+
+    <!-- Configuração Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Outfit"', 'sans-serif'],
+                        logo: ['"League Spartan"', 'sans-serif'],
+                        tech: ['"Quicksand"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            yellow: '#b9880e',
+                            goldLight: '#FFDE59',
+                            goldDark: '#8a6208',
+                            black: '#09090b',
+                        }
+                    },
+                    boxShadow: {
+                        'glass': '0 4px 24px 0 rgba(0,0,0,0.04)',
+                        'premium': '0 16px 48px -12px rgba(0,0,0,0.08)',
+                        'glow': '0 0 20px rgba(185,136,14,0.18)',
+                        'glow-md': '0 0 35px rgba(185,136,14,0.28)',
+                    },
+                    animation: {
+                        'slide-up': 'slideUp 0.8s cubic-bezier(0.16,1,0.3,1) forwards',
+                        'fade-in': 'fadeIn 0.6s ease forwards',
+                    },
+                    keyframes: {
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(24px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Barra de rolagem discreta */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f9fafb; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #b9880e; }
+
+        /* Gradiente dourado institucional */
+        .text-gold-shine {
+            background: linear-gradient(to right, #b9880e 20%, #FFDE59 50%, #b9880e 80%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: shine 4s linear infinite;
+        }
+        @keyframes shine { to { background-position: 200% center; } }
+
+        /* Malha técnica de fundo */
+        .bg-grid {
+            background-image: linear-gradient(rgba(185,136,14,0.045) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(185,136,14,0.045) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .bg-dots {
+            background-image: radial-gradient(#b9880e 1.2px, transparent 1.2px);
+            background-size: 22px 22px;
+            opacity: 0.04;
+        }
+
+        /* Campo de senha na tela de bloqueio */
+        .lock-input {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.12);
+            color: #FFDE59;
+            font-family: 'League Spartan', sans-serif;
+            font-size: 1.35rem;
+            text-align: center;
+            outline: none;
+            transition: all 0.3s ease;
+            letter-spacing: 0.2em;
+            border-radius: 14px;
+        }
+        .lock-input:focus {
+            border-color: #b9880e;
+            background: rgba(255,255,255,0.09);
+            box-shadow: 0 0 24px rgba(185,136,14,0.28);
+        }
+        .lock-input::placeholder {
+            color: #71717a;
+            font-size: 0.85rem;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 400;
+            letter-spacing: 0.12em;
+        }
+
+        /* Animação de revelação ao rolar */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Acordeão de dúvidas técnicas */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s cubic-bezier(0.4,0,0.2,1);
+        }
+        .accordion-item.open .accordion-content {
+            max-height: 420px;
+        }
+        .accordion-item.open .acc-arrow {
+            transform: rotate(180deg);
+        }
+        .acc-arrow {
+            transition: transform 0.3s ease;
+        }
+
+        /* Borda iluminada do card comercial */
+        .premium-border-glow {
+            position: relative;
+            border-radius: 1.75rem;
+            padding: 2px;
+            background-color: #b9880e;
+            overflow: hidden;
+            box-shadow: 0 20px 50px -15px rgba(185,136,14,0.2);
+        }
+        .premium-border-glow::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(
+                from 0deg,
+                transparent 0deg,
+                transparent 170deg,
+                rgba(255, 222, 89, 0.7) 176deg,
+                #ffffff 180deg,
+                rgba(255, 222, 89, 0.7) 184deg,
+                transparent 190deg,
+                transparent 360deg
+            );
+            animation: rotate-border 11s linear infinite;
+            z-index: 0;
+        }
+        @keyframes rotate-border {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .premium-border-inner {
+            position: relative;
+            z-index: 1;
+            background-color: #ffffff;
+            border-radius: calc(1.75rem - 2px);
+            height: 100%;
+            overflow: hidden;
+        }
+
+        /* Regras para salvar em PDF */
+        @media print {
+            #lock-screen, #navbar, #cta-float { display: none !important; }
+            body { height: auto !important; overflow: visible !important; background: #fff !important; }
+            .reveal { opacity: 1 !important; transform: none !important; }
+            .accordion-content { max-height: none !important; }
+        }
+    </style>
+</head>
+<body class="bg-[#fafafa] text-gray-800 antialiased selection:bg-brand-yellow selection:text-white overflow-hidden h-screen" id="body-root">
+
+<!-- ===================== TELA DE BLOQUEIO ===================== -->
+<div id="lock-screen" class="fixed inset-0 z-[100] bg-[#09090b] flex flex-col items-center justify-center text-center p-5 transition-opacity duration-700 ease-out touch-none" style="overscroll-behavior: none;">
+    <div class="bg-grid absolute inset-0 opacity-15 pointer-events-none"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] h-[340px] md:w-[480px] md:h-[480px] bg-brand-yellow/10 rounded-full blur-[110px] pointer-events-none"></div>
+
+    <!-- Logo Vision -->
+    <div class="relative flex flex-col items-center mb-9 z-10 select-none">
+        <div class="relative flex items-baseline leading-none">
+            <span class="font-logo font-bold text-[4.5rem] sm:text-[5.5rem] text-gold-shine lowercase tracking-[-0.05em] leading-none">vısıon</span>
+            <span class="absolute -right-5 top-3.5 text-[1.05rem] text-brand-yellow font-bold">®</span>
+        </div>
+        <span class="font-tech text-[0.95rem] sm:text-[1.05rem] font-bold text-zinc-500 lowercase -mt-3.5 ml-2.5 text-center w-full" style="letter-spacing:0.53em;">business</span>
+    </div>
+
+    <div class="w-full max-w-sm space-y-5 z-10">
+        <div class="space-y-1.5">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-brand-yellow/30 bg-brand-yellow/10 mb-2">
+                <i data-lucide="file-lock-2" class="w-3.5 h-3.5 text-brand-yellow"></i>
+                <span class="text-brand-yellow text-[10px] font-bold uppercase tracking-widest">Documento Técnico Restrito</span>
+            </div>
+            <h2 class="text-white font-bold text-xl sm:text-2xl">Apex Supply</h2>
+            <p class="text-zinc-400 text-sm">Projeto Executivo · Controle de Acesso (A/C Victor Costa)</p>
+        </div>
+
+        <div>
+            <!-- SENHAS CONFIGURADAS: APEX2026, VICTOR2026 ou VISION -->
+            <input type="password" id="password-input" class="lock-input w-full py-4 px-4" placeholder="SENHA DE ACESSO" autocomplete="off" aria-label="Senha de acesso">
+            <p id="error-msg" class="text-red-400 text-xs mt-2.5 hidden" role="alert">
+                <span class="flex items-center justify-center gap-1.5"><i data-lucide="x-circle" class="w-4 h-4"></i> Credencial inválida. Tente novamente.</span>
+            </p>
+        </div>
+
+        <button type="button" onclick="checkPassword()" class="w-full bg-brand-yellow hover:bg-brand-goldLight text-black font-bold py-4 rounded-2xl transition-all shadow-glow flex items-center justify-center gap-2 group relative overflow-hidden cursor-pointer">
+            <div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 rounded-2xl"></div>
+            <i data-lucide="shield-check" class="w-5 h-5 relative z-10"></i>
+            <span class="relative z-10 text-sm uppercase tracking-widest">Abrir Projeto Executivo</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 relative z-10 group-hover:translate-x-1 transition-transform"></i>
+        </button>
+
+        <p class="text-zinc-500 text-xs pt-1">Documento confidencial · Validade 15 dias · Vision Business © 2026</p>
+    </div>
+</div>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav id="navbar" class="fixed w-full z-50 top-0 bg-white/95 backdrop-blur-xl border-b border-gray-200/70 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-20 items-center">
+            <button type="button" class="flex flex-col items-center justify-center cursor-pointer focus:outline-none" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Voltar ao topo">
+                <div class="relative flex items-baseline leading-none">
+                    <span class="font-logo font-bold text-[2.2rem] sm:text-[2.45rem] text-gold-shine lowercase tracking-[-0.05em] leading-none">vısıon</span>
+                    <span class="absolute -right-2.5 top-1.5 text-[0.58rem] text-brand-yellow font-bold">®</span>
+                </div>
+                <span class="font-tech text-[0.55rem] sm:text-[0.58rem] font-bold text-gray-400 lowercase -mt-2 ml-1.5" style="letter-spacing:0.53em;">business</span>
+            </button>
+
+            <div class="hidden md:flex items-center space-x-7 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                <a href="#levantamento" class="hover:text-brand-yellow transition-colors">01. Levantamento</a>
+                <a href="#arquitetura" class="hover:text-brand-yellow transition-colors">02. Arquitetura</a>
+                <a href="#garantia" class="hover:text-brand-yellow transition-colors">03. Execução</a>
+                <a href="#investimento" class="hover:text-brand-yellow transition-colors">04. Investimento</a>
+                <a href="#faq" class="hover:text-brand-yellow transition-colors">05. Dúvidas</a>
+            </div>
+
+            <div class="flex items-center gap-2.5 sm:gap-3">
+                <button type="button" onclick="window.print()" class="text-gray-500 hover:text-brand-yellow transition-colors flex items-center gap-1.5 p-2 rounded-lg hover:bg-gray-100 cursor-pointer" title="Salvar em PDF">
+                    <i data-lucide="printer" class="w-4 h-4"></i>
+                    <span class="text-[10px] font-bold uppercase tracking-widest hidden sm:block">PDF</span>
+                </button>
+                <a href="#investimento" class="bg-zinc-900 text-white px-4 sm:px-5 py-2.5 rounded-full text-[10px] font-bold uppercase tracking-widest hover:bg-brand-yellow hover:text-black transition-all shadow-sm">
+                    Investimento
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ===================== CABEÇALHO DO PROJETO ===================== -->
+<header class="pt-28 pb-16 lg:pt-36 lg:pb-20 relative overflow-hidden bg-[#f8f9fa] border-b border-gray-200/70">
+    <div class="absolute inset-0 bg-grid pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <!-- Faixa de Metadados do Documento -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-6 mb-8 border-b border-gray-200/80 text-xs text-gray-500 animate-fade-in">
+            <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-gray-200 text-gray-800 font-bold text-[10px] uppercase tracking-wider shadow-sm">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    Projeto #VB-2026-1218
+                </span>
+                <span class="font-medium text-gray-600">Apex Supply LTDA · Bela Vista, São Paulo – SP</span>
+            </div>
+            <div class="flex items-center gap-4 text-[11px] font-medium">
+                <span>Emitido em: <strong class="text-gray-800">18/12/2026</strong></span>
+                <span class="hidden sm:inline text-gray-300">|</span>
+                <span class="hidden sm:inline">Responsável: <strong class="text-gray-800">Gabriel Nascimento</strong></span>
+            </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <!-- Coluna Principal: Resumo Executivo -->
+            <div class="lg:col-span-7 animate-slide-up">
+                <span class="text-brand-yellow font-bold uppercase tracking-widest text-xs block mb-3">
+                    Memorial Técnico &amp; Proposta Comercial
+                </span>
+
+                <h1 class="text-3xl sm:text-4xl lg:text-[2.95rem] font-extrabold text-gray-900 leading-[1.1] tracking-tight mb-5">
+                    Modernização do Controle de Acesso — <span class="text-gold-shine">Apex Supply.</span>
+                </h1>
+
+                <p class="text-base md:text-lg text-gray-600 leading-relaxed mb-8 max-w-2xl">
+                    <strong>Victor</strong>, elaboramos este projeto executivo para a <strong>Apex Supply</strong> com base nas fotos enviadas da porta de vidro e da infraestrutura atual. O objetivo é substituir o teclado antigo por um sistema de <strong>reconhecimento facial e senha</strong>, renovando a alimentação com nobreak, a botoeira interna, a sinalização do vidro e o acabamento do cabeamento — preservando a fechadura elétrica já instalada.
+                </p>
+
+                <!-- Ficha Técnica Resumida -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="bg-white rounded-xl p-3.5 border border-gray-200/80 shadow-glass">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400 block">Escopo</span>
+                        <span class="text-sm font-bold text-gray-900 mt-0.5 block">1 Ponto de Acesso</span>
+                    </div>
+                    <div class="bg-white rounded-xl p-3.5 border border-gray-200/80 shadow-glass">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400 block">Autenticação</span>
+                        <span class="text-sm font-bold text-gray-900 mt-0.5 block">Facial + Senha</span>
+                    </div>
+                    <div class="bg-white rounded-xl p-3.5 border border-gray-200/80 shadow-glass">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400 block">Contingência</span>
+                        <span class="text-sm font-bold text-gray-900 mt-0.5 block">Nobreak 12V</span>
+                    </div>
+                    <div class="bg-white rounded-xl p-3.5 border border-gray-200/80 shadow-glass">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400 block">Garantia</span>
+                        <span class="text-sm font-bold text-gray-900 mt-0.5 block">12 Meses</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coluna Lateral: Apresentação Vision -->
+            <div class="lg:col-span-5 animate-slide-up" style="animation-delay: 120ms;">
+                <div class="bg-white p-3.5 rounded-3xl border border-gray-200/90 shadow-premium">
+                    <div class="relative w-full aspect-video bg-black rounded-2xl overflow-hidden group">
+                        <video id="vision-video" class="w-full h-full object-cover cursor-pointer opacity-95" autoplay muted loop playsinline>
+                            <source src="https://res.cloudinary.com/dptcuckhf/video/upload/v1771711323/Vict%C3%B3ria_-_Vision_gdqnrk.mp4" type="video/mp4">
+                        </video>
+
+                        <!-- Overlay Ativar Som -->
+                        <div id="unmute-overlay" class="absolute inset-0 bg-black/45 backdrop-blur-[2px] flex flex-col items-center justify-center cursor-pointer transition-opacity duration-500 z-30 hover:bg-black/35">
+                            <div class="bg-brand-yellow text-black font-bold px-5 py-2.5 rounded-full flex items-center gap-2 shadow-glow transform group-hover:scale-105 transition-all">
+                                <i data-lucide="volume-2" class="w-4 h-4 fill-black"></i>
+                                <span class="text-[10px] tracking-wider uppercase">Ouvir Apresentação</span>
+                            </div>
+                        </div>
+
+                        <!-- Indicador de Pausa -->
+                        <div id="pause-indicator" class="hidden absolute inset-0 bg-black/30 items-center justify-center pointer-events-none z-20">
+                            <div class="w-12 h-12 rounded-full bg-black/65 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white">
+                                <i data-lucide="play" class="w-5 h-5 ml-0.5"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="text-xs text-gray-500 mt-3.5 px-1 leading-relaxed">
+                        Atendimento corporativo com base na região da Av. Paulista, a poucos minutos da Apex Supply na Bela Vista.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- ===================== 01. LEVANTAMENTO TÉCNICO ===================== -->
+<section id="levantamento" class="py-20 lg:py-24 bg-white border-b border-gray-200/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12 reveal">
+            <span class="text-brand-yellow font-bold uppercase tracking-widest text-xs">01 · Levantamento Técnico</span>
+            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mt-2">Leitura do Cenário Atual &amp; Intervenção</h2>
+            <p class="text-gray-500 mt-3 text-base leading-relaxed">
+                A partir das imagens enviadas, mapeamos exatamente o que será reaproveitado da porta de vidro e o que será modernizado para elevar confiabilidade e acabamento.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 lg:gap-8 reveal">
+            <!-- Coluna 1: Infraestrutura Atual -->
+            <div class="bg-[#fafafa] rounded-2xl p-7 sm:p-8 border border-gray-200/80">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-xl bg-gray-200/80 flex items-center justify-center text-gray-700">
+                        <i data-lucide="clipboard-list" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-900 text-lg">Cenário Identificado</h3>
+                        <p class="text-xs text-gray-500">Baseado nas fotos da entrada atual</p>
+                    </div>
+                </div>
+
+                <ul class="space-y-4 text-sm text-gray-600">
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="dot" class="w-5 h-5 text-gray-400 shrink-0 mt-0.5"></i>
+                        <span><strong>Porta de vidro temperado:</strong> já equipada com mola de piso, ferragem cromada e fechadura elétrica no recorte do vidro (será mantida conforme alinhado).</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="dot" class="w-5 h-5 text-gray-400 shrink-0 mt-0.5"></i>
+                        <span><strong>Acesso externo atual:</strong> teclado antigo instalado sobre caixa 4x2 na parede, operando apenas por senha.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="dot" class="w-5 h-5 text-gray-400 shrink-0 mt-0.5"></i>
+                        <span><strong>Saída interna e fiação:</strong> botão antigo na parede interna e cabo preto de alimentação da fechadura saindo solto de um furo na parede até a folha da porta.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Coluna 2: Solução Projetada -->
+            <div class="bg-white rounded-2xl p-7 sm:p-8 border border-brand-yellow/40 shadow-premium">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-xl bg-brand-yellow/15 flex items-center justify-center text-brand-goldDark">
+                        <i data-lucide="wrench" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-900 text-lg">Intervenção Vision</h3>
+                        <p class="text-xs text-brand-goldDark font-medium">Modernização limpa, sem obra civil</p>
+                    </div>
+                </div>
+
+                <ul class="space-y-4 text-sm text-gray-700">
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+                        <span><strong>Substituição direta na caixa 4x2:</strong> retirada do teclado antigo e instalação do leitor facial corporativo com Wi-Fi integrado, evitando quebrar parede para puxar cabo de rede.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+                        <span><strong>Nova energia com nobreak:</strong> fonte nobreak dedicada com bateria selada 12V para alimentar o leitor e a fechadura com corrente estável, mesmo em quedas de luz.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+                        <span><strong>Acabamento corporativo:</strong> nova botoeira de saída em aço inox, sinalizador <em>Puxe / Empurre</em> no vidro e organização limpa do cabo que alimenta a fechadura.</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== 02. ARQUITETURA DO SISTEMA ===================== -->
+<section id="arquitetura" class="py-20 lg:py-24 bg-[#f8f9fa] border-b border-gray-200/60 relative overflow-hidden">
+    <div class="absolute inset-0 bg-dots pointer-events-none"></div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="max-w-3xl mb-14 reveal">
+            <span class="text-brand-yellow font-bold uppercase tracking-widest text-xs">02 · Arquitetura do Sistema</span>
+            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mt-2">Componentes Previstos no Escopo</h2>
+            <p class="text-gray-500 mt-3 text-base leading-relaxed">
+                Todos os itens abaixo são fornecidos novos, dimensionados para uso corporativo contínuo e integrados em um único ponto de controle.
+            </p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start reveal">
+            <!-- Destaque Visual do Terminal Facial -->
+            <div class="lg:col-span-5 bg-white rounded-3xl p-8 border border-gray-200/90 shadow-premium flex flex-col items-center text-center">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-yellow/10 text-brand-goldDark text-[10px] font-bold uppercase tracking-widest mb-6">
+                    <i data-lucide="scan-face" class="w-3.5 h-3.5"></i> Unidade Principal
+                </span>
+
+                <div class="relative w-full flex items-center justify-center py-4">
+                    <div class="absolute w-48 h-48 bg-brand-yellow/10 rounded-full blur-[65px] pointer-events-none"></div>
+                    <img
+                        src="https://res.cloudinary.com/dptcuckhf/image/upload/v1770745467/ss-3532-mf-w-frontal_2_c82tua.png"
+                        onerror="this.onerror=null;this.src='https://placehold.co/300x300/f3f4f6/b9880e?text=Leitor+Facial';"
+                        alt="Leitor Facial Corporativo"
+                        class="w-full max-w-[210px] h-auto object-contain drop-shadow-xl relative z-10">
+                </div>
+
+                <h3 class="font-bold text-gray-900 text-lg mt-5">Leitor Facial Corporativo com Wi-Fi</h3>
+                <p class="text-sm text-gray-500 mt-2 leading-relaxed">
+                    Reconhecimento facial em menos de 1 segundo, senha numérica na tela sensível ao toque e leitura de cartões de aproximação.
+                </p>
+
+                <div class="grid grid-cols-3 gap-2 w-full mt-6 pt-5 border-t border-gray-100 text-[11px] font-semibold text-gray-600">
+                    <div class="bg-gray-50 rounded-xl py-2.5 px-2">Facial &lt;1s</div>
+                    <div class="bg-gray-50 rounded-xl py-2.5 px-2">Senha na Tela</div>
+                    <div class="bg-gray-50 rounded-xl py-2.5 px-2">Wi-Fi Nativo</div>
+                </div>
+            </div>
+
+            <!-- Lista Técnica dos Demais Itens -->
+            <div class="lg:col-span-7 space-y-4">
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-gray-200/80 shadow-glass flex items-start gap-4">
+                    <div class="w-11 h-11 shrink-0 rounded-xl bg-brand-yellow/10 border border-brand-yellow/20 flex items-center justify-center text-brand-goldDark">
+                        <i data-lucide="battery-charging" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-900 text-base">Fonte Nobreak + Bateria Selada 12V</h3>
+                        <p class="text-sm text-gray-600 mt-1 leading-relaxed">
+                            Substitui a fonte antiga por uma alimentação estabilizada com backup automático de bateria. Mantém o leitor facial e o acionamento da fechadura operando normalmente caso falte energia elétrica no prédio.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-gray-200/80 shadow-glass flex items-start gap-4">
+                    <div class="w-11 h-11 shrink-0 rounded-xl bg-brand-yellow/10 border border-brand-yellow/20 flex items-center justify-center text-brand-goldDark">
+                        <i data-lucide="square-mouse-pointer" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-900 text-base">Botoeira de Saída em Aço Inox</h3>
+                        <p class="text-sm text-gray-600 mt-1 leading-relaxed">
+                            Troca do botão antigo interno por uma botoeira corporativa em aço inoxidável, com acabamento limpo e alta durabilidade para a rotina diária do escritório.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-gray-200/80 shadow-glass flex items-start gap-4">
+                    <div class="w-11 h-11 shrink-0 rounded-xl bg-brand-yellow/10 border border-brand-yellow/20 flex items-center justify-center text-brand-goldDark">
+                        <i data-lucide="move-horizontal" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-900 text-base">Identificador Visual “Puxe / Empurre”</h3>
+                        <p class="text-sm text-gray-600 mt-1 leading-relaxed">
+                            Sinalização padronizada aplicada na porta de vidro para orientar colaboradores e visitantes quanto ao sentido correto de abertura, evitando esforço desnecessário na ferragem.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-gray-200/80 shadow-glass flex items-start gap-4">
+                    <div class="w-11 h-11 shrink-0 rounded-xl bg-brand-yellow/10 border border-brand-yellow/20 flex items-center justify-center text-brand-goldDark">
+                        <i data-lucide="cable" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-900 text-base">Organização e Acabamento de Fiação</h3>
+                        <p class="text-sm text-gray-600 mt-1 leading-relaxed">
+                            Substituição da fita adesiva e acabamento técnico no ponto de saída do cabo que alimenta a fechadura elétrica na porta de vidro, deixando o conjunto discreto e protegido.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Demonstração em Vídeo do Acesso Facial -->
+        <div class="mt-14 bg-white rounded-3xl p-6 sm:p-10 border border-gray-200/90 shadow-premium reveal">
+            <div class="grid md:grid-cols-12 gap-8 items-center">
+                <div class="md:col-span-7 text-center md:text-left">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-yellow/10 text-brand-goldDark text-[10px] font-bold uppercase tracking-widest mb-4 border border-brand-yellow/20">
+                        <i data-lucide="play-circle" class="w-3.5 h-3.5"></i> Demonstração Técnica
+                    </span>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">Velocidade do Acesso Facial na Prática</h3>
+                    <p class="text-sm sm:text-base text-gray-600 leading-relaxed mb-6">
+                        Confira o tempo real de resposta do reconhecimento facial. A liberação da porta acontece em fração de segundo, sem necessidade de encostar no terminal e com opção imediata de senha na tela para visitantes.
+                    </p>
+                    <div class="flex flex-wrap justify-center md:justify-start gap-2.5 text-xs font-semibold text-gray-700">
+                        <span class="inline-flex items-center gap-1.5 bg-gray-50 border border-gray-200 px-3 py-1.5 rounded-lg">
+                            <i data-lucide="zap" class="w-3.5 h-3.5 text-brand-yellow"></i> Leitura em &lt; 1 segundo
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 bg-gray-50 border border-gray-200 px-3 py-1.5 rounded-lg">
+                            <i data-lucide="moon" class="w-3.5 h-3.5 text-brand-yellow"></i> Infravermelho para baixa luz
+                        </span>
+                    </div>
+                </div>
+
+                <div class="md:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-[260px] sm:max-w-[280px] aspect-[9/16] rounded-[2.2rem] overflow-hidden shadow-premium border-[7px] border-zinc-900 bg-black">
+                        <iframe
+                            class="absolute inset-0 w-full h-full scale-[1.02]"
+                            src="https://www.youtube.com/embed/1dvh4e3mdL8?autoplay=0&loop=1&playlist=1dvh4e3mdL8&rel=0"
+                            title="Demonstração do Acesso Facial"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== 03. EXECUÇÃO, PRAZO & GARANTIA ===================== -->
+<section id="garantia" class="py-20 lg:py-24 bg-white border-b border-gray-200/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12 reveal">
+            <span class="text-brand-yellow font-bold uppercase tracking-widest text-xs">03 · Execução &amp; Garantia</span>
+            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mt-2">Padrão de Entrega &amp; Condições Técnicas</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 reveal">
+            <div class="p-6 bg-[#fafafa] rounded-2xl border border-gray-200/80">
+                <div class="w-10 h-10 rounded-xl bg-zinc-900 text-brand-yellow flex items-center justify-center mb-4">
+                    <i data-lucide="clock" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-bold text-gray-900 text-base mb-2">Agilidade de Atendimento</h3>
+                <p class="text-sm text-gray-600 leading-relaxed">
+                    Nossa operação técnica está localizada na região da Av. Paulista, bem próxima à Rua Itapeva (Bela Vista), permitindo encaixe rápido na agenda após a aprovação.
+                </p>
+            </div>
+
+            <div class="p-6 bg-[#fafafa] rounded-2xl border border-gray-200/80">
+                <div class="w-10 h-10 rounded-xl bg-zinc-900 text-brand-yellow flex items-center justify-center mb-4">
+                    <i data-lucide="user-check" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-bold text-gray-900 text-base mb-2">Entrega Pronta para Uso</h3>
+                <p class="text-sm text-gray-600 leading-relaxed">
+                    Realizamos a instalação limpa, configuração completa da rede Wi-Fi, testes de abertura por face/senha/botoeira e o cadastro inicial dos usuários no local.
+                </p>
+            </div>
+
+            <div class="p-6 bg-[#fafafa] rounded-2xl border border-gray-200/80">
+                <div class="w-10 h-10 rounded-xl bg-zinc-900 text-brand-yellow flex items-center justify-center mb-4">
+                    <i data-lucide="shield-check" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-bold text-gray-900 text-base mb-2">Garantia de 12 Meses</h3>
+                <p class="text-sm text-gray-600 leading-relaxed">
+                    Cobertura integral de 12 meses para todos os equipamentos novos fornecidos e para a mão de obra técnica de instalação executada pela Vision.
+                </p>
+            </div>
+        </div>
+
+        <!-- Nota Técnica Transparente sobre a Fechadura Reaproveitada -->
+        <div class="mt-8 bg-amber-50/80 border border-amber-200/90 rounded-2xl p-6 flex items-start gap-4 reveal">
+            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="info" class="w-5 h-5"></i>
+            </div>
+            <div>
+                <h4 class="font-bold text-amber-950 text-sm uppercase tracking-wider mb-1">Nota Técnica — Reaproveitamento da Fechadura Atual</h4>
+                <p class="text-sm text-amber-900/90 leading-relaxed">
+                    Conforme alinhado, o projeto aproveita a fechadura elétrica cromada já instalada no recorte da porta de vidro. Fica registrado de forma transparente que a garantia de 12 meses cobre integralmente os <strong>equipamentos novos fornecidos pela Vision e a instalação</strong>, não abrangendo eventuais falhas mecânicas ou elétricas pré-existentes da fechadura reaproveitada. Caso no futuro deseje migrar para fechadura eletroímã, o leitor facial já é 100% compatível.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== 04. PROPOSTA COMERCIAL (INVESTIMENTO) ===================== -->
+<section id="investimento" class="py-20 lg:py-28 bg-[#f8f9fa] relative overflow-hidden border-b border-gray-200/60">
+    <div class="absolute inset-0 bg-dots pointer-events-none z-0"></div>
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+        <div class="text-center mb-10 reveal">
+            <span class="text-brand-yellow font-bold uppercase tracking-widest text-xs">04 · Proposta Comercial</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-2">Investimento Chave na Mão</h2>
+            <p class="text-gray-500 mt-3 max-w-xl mx-auto text-base leading-relaxed">
+                Valor fechado contemplando todos os equipamentos novos, insumos de acabamento, instalação técnica, configuração e garantia.
+            </p>
+        </div>
+
+        <!-- Seletor PIX vs Cartão -->
+        <div class="flex justify-center mb-10 reveal">
+            <div class="bg-white p-1.5 rounded-full inline-flex border border-gray-200 shadow-sm">
+                <button type="button" id="btn-pix" onclick="togglePayment(true)" class="px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-brand-yellow text-black shadow-md transition-all cursor-pointer">
+                    À Vista (PIX)
+                </button>
+                <button type="button" id="btn-card" onclick="togglePayment(false)" class="px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-transparent text-gray-500 hover:text-gray-800 transition-all cursor-pointer">
+                    Parcelado (Cartão)
+                </button>
+            </div>
+        </div>
+
+        <div class="reveal">
+            <div class="premium-border-glow relative z-20">
+                <div class="premium-border-inner flex flex-col lg:flex-row relative bg-white">
+                    <!-- Lado Esquerdo: Escopo Fechado -->
+                    <div class="w-full lg:w-7/12 p-7 sm:p-10 relative z-10 border-b lg:border-b-0 lg:border-r border-gray-100">
+                        <div class="mb-6">
+                            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-zinc-900 text-brand-yellow text-[10px] font-bold uppercase tracking-widest mb-3">
+                                <i data-lucide="layers" class="w-3 h-3"></i>
+                                Pacote Completo · 1 Ponto
+                            </span>
+                            <h3 class="text-2xl font-bold text-gray-900">Controle de Acesso Facial + Senha</h3>
+                            <p class="text-sm text-gray-500 mt-1">Equipamentos novos + integração na fechadura atual + mão de obra especializada.</p>
+                        </div>
+
+                        <ul class="space-y-3 text-sm text-gray-700">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-yellow shrink-0 mt-0.5"></i>
+                                <span><strong>Leitor Facial Corporativo</strong> (reconhecimento facial, senha na tela, cartão e Wi-Fi integrado).</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-yellow shrink-0 mt-0.5"></i>
+                                <span><strong>Fonte Nobreak + Bateria Selada 12V</strong> para alimentação estável e contingência contra quedas de energia.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-yellow shrink-0 mt-0.5"></i>
+                                <span><strong>Botoeira de Saída em Aço Inox</strong> + <strong>Identificador Puxe / Empurre</strong> para a porta de vidro.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-yellow shrink-0 mt-0.5"></i>
+                                <span><strong>Insumos e Acabamento de Fiação</strong> (organização limpa do cabo da fechadura existente).</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-yellow shrink-0 mt-0.5"></i>
+                                <span><strong>Instalação, Configuração e Treinamento</strong> no local + 12 meses de garantia (itens novos e serviço).</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Lado Direito: Valores Dinâmicos -->
+                    <div class="w-full lg:w-5/12 bg-[#fafafa] p-7 sm:p-10 flex flex-col items-center justify-center text-center relative z-10 min-h-[300px]">
+                        <p class="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-4">Investimento Total</p>
+
+                        <!-- Bloco PIX (Padrão) -->
+                        <div id="price-pix-block" class="flex flex-col items-center justify-center w-full transition-opacity duration-300">
+                            <div class="flex items-baseline justify-center gap-1.5 mb-2">
+                                <span class="text-xl font-bold text-gray-400">R$</span>
+                                <span class="text-5xl font-extrabold text-[#111827] tracking-tighter leading-none">3.650<span class="text-2xl text-gray-400">,00</span></span>
+                            </div>
+                            <div class="inline-flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 text-emerald-700 px-3.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest mt-2">
+                                <i data-lucide="zap" class="w-3 h-3"></i> À vista no PIX
+                            </div>
+
+                            <!-- Parcelamento 50/50 no PIX -->
+                            <div class="w-full mt-6 space-y-2.5">
+                                <div class="bg-white border border-gray-200 rounded-xl p-3 shadow-sm relative overflow-hidden text-center">
+                                    <div class="absolute top-0 left-0 w-1.5 h-full bg-emerald-400"></div>
+                                    <div class="pl-2">
+                                        <span class="text-[10px] font-bold uppercase tracking-widest text-gray-500 block mb-0.5">50% na Aprovação</span>
+                                        <span class="font-bold text-gray-900 text-sm">R$ 1.825,00</span>
+                                    </div>
+                                </div>
+                                <div class="bg-white border border-gray-200 rounded-xl p-3 shadow-sm relative overflow-hidden text-center">
+                                    <div class="absolute top-0 left-0 w-1.5 h-full bg-brand-yellow"></div>
+                                    <div class="pl-2">
+                                        <span class="text-[10px] font-bold uppercase tracking-widest text-gray-500 block mb-0.5">50% na Entrega</span>
+                                        <span class="font-bold text-gray-900 text-sm">R$ 1.825,00</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bloco Cartão (Oculto inicialmente) -->
+                        <div id="price-card-block" class="hidden flex-col items-center justify-center w-full transition-opacity duration-300">
+                            <span class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">Parcelamento em até</span>
+                            <div class="flex items-baseline justify-center gap-1.5 mb-4">
+                                <span class="text-2xl font-bold text-[#111827]">12x de R$</span>
+                                <span class="text-5xl font-extrabold text-[#111827] tracking-tighter leading-none">364<span class="text-2xl text-gray-400">,97</span></span>
+                            </div>
+                            <div class="inline-flex items-center gap-1.5 bg-blue-50 border border-blue-200 text-blue-700 px-3.5 py-1.5 rounded-full shadow-sm">
+                                <i data-lucide="credit-card" class="w-4 h-4"></i>
+                                <span class="text-[10px] font-bold uppercase tracking-widest">Cartão de Crédito</span>
+                            </div>
+                            <p class="text-xs text-gray-500 font-medium mt-4">Total parcelado: R$ 4.379,64</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== 05. ESCLARECIMENTOS TÉCNICOS ===================== -->
+<section id="faq" class="py-20 bg-white">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-12 reveal">
+            <span class="text-brand-yellow font-bold uppercase tracking-widest text-xs">05 · Esclarecimentos</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mt-2">Dúvidas Técnicas Frequentes</h2>
+        </div>
+
+        <div class="space-y-3.5 reveal" id="accordion">
+            <div class="accordion-item bg-[#fafafa] rounded-2xl border border-gray-200/80 overflow-hidden transition-all hover:border-brand-yellow/50">
+                <button type="button" onclick="toggleAccordion(this)" class="w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left font-bold text-gray-900 text-sm sm:text-base focus:outline-none cursor-pointer">
+                    <span>É necessário quebrar parede ou passar cabo de rede?</span>
+                    <i data-lucide="chevron-down" class="w-5 h-5 text-brand-yellow acc-arrow shrink-0"></i>
+                </button>
+                <div class="accordion-content">
+                    <p class="px-5 sm:px-6 pb-5 sm:pb-6 text-gray-600 text-sm leading-relaxed">Não. O leitor facial escolhido possui Wi-Fi integrado e aproveita o ponto já existente na caixa 4x2 externa onde hoje fica o teclado antigo, preservando o acabamento da parede.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item bg-[#fafafa] rounded-2xl border border-gray-200/80 overflow-hidden transition-all hover:border-brand-yellow/50">
+                <button type="button" onclick="toggleAccordion(this)" class="w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left font-bold text-gray-900 text-sm sm:text-base focus:outline-none cursor-pointer">
+                    <span>O acesso continua funcionando se faltar energia elétrica?</span>
+                    <i data-lucide="chevron-down" class="w-5 h-5 text-brand-yellow acc-arrow shrink-0"></i>
+                </button>
+                <div class="accordion-content">
+                    <p class="px-5 sm:px-6 pb-5 sm:pb-6 text-gray-600 text-sm leading-relaxed">Sim. A fonte nobreak com bateria selada 12V assume automaticamente em caso de falta de luz, mantendo o leitor facial, a botoeira interna e o destravamento da fechadura funcionando normalmente.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item bg-[#fafafa] rounded-2xl border border-gray-200/80 overflow-hidden transition-all hover:border-brand-yellow/50">
+                <button type="button" onclick="toggleAccordion(this)" class="w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left font-bold text-gray-900 text-sm sm:text-base focus:outline-none cursor-pointer">
+                    <span>Podemos cadastrar tanto rosto quanto senha para a equipe e visitantes?</span>
+                    <i data-lucide="chevron-down" class="w-5 h-5 text-brand-yellow acc-arrow shrink-0"></i>
+                </button>
+                <div class="accordion-content">
+                    <p class="px-5 sm:px-6 pb-5 sm:pb-6 text-gray-600 text-sm leading-relaxed">Sim. O equipamento permite cadastrar reconhecimento facial, senhas individuais ou compartilhadas direto na tela sensível ao toque e também tags/cartões de aproximação, conforme a rotina da empresa.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item bg-[#fafafa] rounded-2xl border border-gray-200/80 overflow-hidden transition-all hover:border-brand-yellow/50">
+                <button type="button" onclick="toggleAccordion(this)" class="w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left font-bold text-gray-900 text-sm sm:text-base focus:outline-none cursor-pointer">
+                    <span>E se no futuro decidirmos trocar a fechadura atual por um eletroímã?</span>
+                    <i data-lucide="chevron-down" class="w-5 h-5 text-brand-yellow acc-arrow shrink-0"></i>
+                </button>
+                <div class="accordion-content">
+                    <p class="px-5 sm:px-6 pb-5 sm:pb-6 text-gray-600 text-sm leading-relaxed">Todo o conjunto instalado agora (leitor facial, fonte nobreak, bateria e botoeira inox) já é totalmente compatível com fechadura eletroímã, permitindo esse upgrade no futuro sem perder nenhum equipamento.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== APROVAÇÃO / PRÓXIMOS PASSOS ===================== -->
+<section class="py-20 lg:py-24 bg-[#09090b] relative overflow-hidden">
+    <div class="bg-grid absolute inset-0 opacity-15 pointer-events-none z-0"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] h-[380px] md:w-[540px] md:h-[540px] bg-brand-yellow/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+    <div class="max-w-3xl mx-auto px-4 text-center relative z-10 reveal">
+        <span class="text-brand-yellow font-bold uppercase tracking-widest text-xs mb-3 block">Próximo Passo</span>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-white leading-tight mb-5">
+            Pronto para agendar a instalação?
+        </h2>
+        <p class="text-zinc-400 text-base md:text-lg mb-9 leading-relaxed">
+            Victor, caso este formato e investimento façam sentido para a Apex Supply, basta confirmar pelo botão abaixo para definirmos a melhor data de instalação com o Gabriel.
+        </p>
+
+        <a href="https://wa.me/551159950096?text=Ol%C3%A1%20Gabriel%2C%20analisei%20o%20projeto%20de%20controle%20de%20acesso%20da%20Vision%20para%20a%20Apex%20Supply%20(R%24%203.650%2C00)%20e%20gostaria%20de%20aprovar%20e%20agendar%20a%20instala%C3%A7%C3%A3o." target="_blank" rel="noopener noreferrer" onclick="if(window.clarity) window.clarity('event', 'Clique_WhatsApp_Principal_Apex');" class="inline-flex items-center justify-center gap-3 bg-brand-yellow hover:bg-brand-goldLight text-brand-black font-bold px-8 sm:px-10 py-4 sm:py-5 rounded-full transition-all shadow-glow-md text-xs sm:text-sm uppercase tracking-widest transform hover:scale-[1.02]">
+            <i data-lucide="check-circle" class="w-5 h-5 shrink-0"></i>
+            <span>Aprovar Projeto com Gabriel</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 shrink-0"></i>
+        </a>
+    </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="bg-black py-14 text-center border-t border-zinc-900 group">
+    <div class="max-w-4xl mx-auto px-4">
+        <div class="flex flex-col items-center justify-center leading-none opacity-50 group-hover:opacity-100 transition-opacity duration-500 cursor-default mb-8 select-none">
+            <div class="flex flex-col items-center">
+                <div class="relative flex items-baseline leading-none">
+                    <span class="font-logo font-bold text-[3rem] text-white lowercase tracking-[-0.05em] leading-none">vısıon</span>
+                    <span class="absolute -right-3 top-2 text-[0.7rem] text-brand-yellow font-bold">®</span>
+                </div>
+                <span class="font-tech text-[0.68rem] font-bold text-zinc-500 lowercase -mt-2.5 ml-1.5 text-center w-full" style="letter-spacing: 0.53em;">business</span>
+            </div>
+        </div>
+
+        <div class="text-zinc-500 text-xs sm:text-sm leading-relaxed space-y-1 mb-6">
+            <p><strong>Apex Supply LTDA</strong> (A/C Victor Costa) | CNPJ: 46.536.296/0001-60</p>
+            <p>Rua Itapeva, 378 – 5º andar, Sala 54 – Bela Vista, São Paulo – SP | CEP 01332-000</p>
+            <p>Projeto Executivo #VB-2026-1218 | Emitido em 18 de Dezembro de 2026</p>
+        </div>
+
+        <div class="inline-flex items-center justify-center gap-2 border border-zinc-800 bg-zinc-900/50 px-4 py-2 rounded-full">
+            <i data-lucide="lock" class="w-3.5 h-3.5 text-brand-yellow"></i>
+            <span class="text-[10px] text-zinc-400 uppercase tracking-widest font-bold">Documento Confidencial · Validade 15 Dias</span>
+        </div>
+    </div>
+</footer>
+
+<!-- CTA FLUTUANTE -->
+<div id="cta-float" class="fixed bottom-5 right-5 z-40 opacity-0 translate-y-4 pointer-events-none transition-all duration-300">
+    <a href="https://wa.me/551159950096?text=Ol%C3%A1%20Gabriel%2C%20analisei%20o%20projeto%20de%20controle%20de%20acesso%20da%20Vision%20para%20a%20Apex%20Supply%20(R%24%203.650%2C00)%20e%20gostaria%20de%20aprovar%20e%20agendar%20a%20instala%C3%A7%C3%A3o." target="_blank" rel="noopener noreferrer" onclick="if(window.clarity) window.clarity('event', 'Clique_WhatsApp_Flutuante_Apex');" class="flex items-center gap-2.5 bg-brand-yellow hover:bg-brand-goldLight text-black font-bold px-5 py-3.5 rounded-full shadow-glow-md transition-all group">
+        <i data-lucide="calendar-check" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+        <span class="text-xs sm:text-sm tracking-wide uppercase">Aprovar Projeto</span>
+        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+    </a>
+</div>
+
+<!-- ===================== SCRIPTS ===================== -->
+<script>
+    // Inicialização dos ícones Lucide
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+
+    // Trava para evitar disparo duplicado da autenticação
+    let isUnlocked = false;
+
+    // Alternância PIX vs Cartão
+    let isPix = true;
+    function togglePayment(toPix) {
+        if (isPix === toPix) return;
+        isPix = toPix;
+
+        const btnPix = document.getElementById('btn-pix');
+        const btnCard = document.getElementById('btn-card');
+        const pixBlock = document.getElementById('price-pix-block');
+        const cardBlock = document.getElementById('price-card-block');
+
+        pixBlock.classList.add('opacity-0');
+        cardBlock.classList.add('opacity-0');
+
+        setTimeout(() => {
+            if (isPix) {
+                btnPix.classList.add('bg-brand-yellow', 'text-black', 'shadow-md');
+                btnPix.classList.remove('bg-transparent', 'text-gray-500', 'hover:text-gray-800');
+
+                btnCard.classList.remove('bg-brand-yellow', 'text-black', 'shadow-md');
+                btnCard.classList.add('bg-transparent', 'text-gray-500', 'hover:text-gray-800');
+
+                pixBlock.classList.remove('hidden');
+                pixBlock.classList.add('flex');
+                cardBlock.classList.add('hidden');
+                cardBlock.classList.remove('flex');
+            } else {
+                btnCard.classList.add('bg-brand-yellow', 'text-black', 'shadow-md');
+                btnCard.classList.remove('bg-transparent', 'text-gray-500', 'hover:text-gray-800');
+
+                btnPix.classList.remove('bg-brand-yellow', 'text-black', 'shadow-md');
+                btnPix.classList.add('bg-transparent', 'text-gray-500', 'hover:text-gray-800');
+
+                pixBlock.classList.add('hidden');
+                pixBlock.classList.remove('flex');
+                cardBlock.classList.remove('hidden');
+                cardBlock.classList.add('flex');
+            }
+
+            requestAnimationFrame(() => {
+                pixBlock.classList.remove('opacity-0');
+                cardBlock.classList.remove('opacity-0');
+            });
+        }, 220);
+
+        if (window.clarity) {
+            window.clarity("event", isPix ? "Selecionou_PIX_Apex" : "Selecionou_Cartao_Apex");
+        }
+    }
+
+    // Validação de Senha e Alerta de Acesso
+    function checkPassword() {
+        if (isUnlocked) return;
+
+        const inputEl = document.getElementById('password-input');
+        const errorMsg = document.getElementById('error-msg');
+        const cleanedInput = (inputEl.value || '').trim().toUpperCase();
+
+        if (cleanedInput === 'APEX2026' || cleanedInput === 'VICTOR2026' || cleanedInput === 'VISION') {
+            isUnlocked = true;
+            const lockScreen = document.getElementById('lock-screen');
+            lockScreen.style.opacity = '0';
+
+            const video = document.getElementById("vision-video");
+            if (video && video.paused) {
+                video.muted = true;
+                video.play().catch(() => {});
+            }
+
+            // Rastreamento Microsoft Clarity
+            try {
+                if (window.clarity) {
+                    window.clarity("consent");
+                    window.clarity("identify", "victor-apex-supply", undefined, undefined, "Victor Costa (Apex Supply)");
+                    window.clarity("set", "Proposta", "Projeto_Acesso_ApexSupply");
+                    window.clarity("event", "Proposta_Desbloqueada_ApexSupply");
+                }
+            } catch (err) {
+                console.warn('Clarity indisponível.');
+            }
+
+            // Notificação de abertura via StaticForms
+            fetch('https://api.staticforms.dev/submit', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    accessKey: "sf_077ej49gjha153gk3m6ceecf",
+                    subject: "🚨 ALERTA: Proposta Acessada (Victor Costa - Apex Supply)",
+                    name: "Sistema Vision",
+                    email: "diretoria@visionsp.com.br",
+                    message: `O cliente Victor Costa (Apex Supply) abriu o projeto de controle de acesso (R$ 3.650,00)!\n\n🏢 Empresa: Apex Supply LTDA (CNPJ: 46.536.296/0001-60)\n👤 Contato: Victor Costa\n📍 Endereço: Rua Itapeva, 378 - 5º andar, Sala 54 - Bela Vista, SP\n🔑 Senha Utilizada: ${cleanedInput}\n🕒 Horário: ${new Date().toLocaleString('pt-BR')}`
+                })
+            }).catch(() => console.log('Log de acesso processado.'));
+
+            setTimeout(() => {
+                lockScreen.style.display = 'none';
+                document.body.classList.remove('overflow-hidden', 'h-screen');
+                document.body.classList.add('overflow-x-hidden');
+            }, 700);
+        } else {
+            errorMsg.classList.remove('hidden');
+            inputEl.style.borderColor = 'rgba(239,68,68,0.7)';
+            setTimeout(() => {
+                errorMsg.classList.add('hidden');
+                inputEl.style.borderColor = '';
+            }, 3000);
+        }
+    }
+
+    // Submissão por tecla Enter
+    document.getElementById('password-input').addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            checkPassword();
+        }
+    });
+
+    // Revelação de blocos ao rolar
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Acordeão de dúvidas
+    function toggleAccordion(btn) {
+        const item = btn.parentElement;
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+    }
+
+    // Sombra da Navbar e exibição do CTA flutuante
+    window.addEventListener('scroll', () => {
+        const navbar = document.getElementById('navbar');
+        const ctaFloat = document.getElementById('cta-float');
+
+        if (window.scrollY > 40) {
+            navbar.classList.add('shadow-md');
+        } else {
+            navbar.classList.remove('shadow-md');
+        }
+
+        if (window.scrollY > 380) {
+            ctaFloat.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+            ctaFloat.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+        } else {
+            ctaFloat.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+            ctaFloat.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+        }
+    });
+
+    // Controle de áudio e reprodução do vídeo institucional
+    document.addEventListener("DOMContentLoaded", function() {
+        const videoHero = document.getElementById("vision-video");
+        const overlayHero = document.getElementById("unmute-overlay");
+        const pauseIndicator = document.getElementById("pause-indicator");
+
+        if (videoHero && overlayHero) {
+            overlayHero.addEventListener("click", function(e) {
+                e.stopPropagation();
+                videoHero.muted = false;
+                videoHero.loop = false;
+                videoHero.currentTime = 0;
+                videoHero.play().catch(() => {});
+                overlayHero.style.opacity = "0";
+                setTimeout(() => { overlayHero.style.display = "none"; }, 500);
+
+                if (window.clarity) {
+                    window.clarity("event", "Video_Assistido_Apex");
+                }
+            });
+
+            videoHero.addEventListener("click", function() {
+                if (overlayHero.style.display === "none") {
+                    if (videoHero.paused) {
+                        videoHero.play().catch(() => {});
+                        if (pauseIndicator) {
+                            pauseIndicator.classList.add('hidden');
+                            pauseIndicator.classList.remove('flex');
+                        }
+                    } else {
+                        videoHero.pause();
+                        if (pauseIndicator) {
+                            pauseIndicator.classList.remove('hidden');
+                            pauseIndicator.classList.add('flex');
+                        }
+                    }
+                }
+            });
+        }
+    });
+</script>
+</body>
+</html>
